@@ -1129,6 +1129,12 @@ html[data-theme] .qa i{border-radius:16px}
 .mx-tk.in_progress{border-color:var(--warn)}.mx-tk.waiting{border-color:var(--pos);box-shadow:0 0 0 2px var(--pos-soft,rgba(43,217,139,.14))}.mx-tk.completed{opacity:.8}.mx-tk.failed{border-color:var(--neg)}
 .mx-tki{width:46px;height:46px;border-radius:15px;object-fit:cover;display:grid;place-items:center;flex-shrink:0;background:var(--accent-soft);color:var(--accent);font-size:1.1rem}
 .mx-tkt{display:block;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}.mx-tkr{text-align:right;flex-shrink:0}.mx-tkr small{display:block;font-size:.58rem;color:var(--muted);font-weight:800;text-transform:uppercase}.mx-tkr b{font-size:1.15rem;color:var(--pos)}.mx-tkr em{font-style:normal;font-size:.62rem;margin-left:3px;color:var(--muted)}
+.mx-tk .mx-tkt{max-width:none;white-space:normal;overflow:visible;line-height:1.3;word-break:break-word}
+.mx-tkrw{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 0;padding:11px 14px;border-radius:14px;background:var(--pos-soft,rgba(43,217,139,.12));border:1px solid rgba(43,217,139,.25)}
+.mx-tkrw span{font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px}
+.mx-tkrw b{font-size:1.05rem;color:var(--pos);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.mx-tkrw b em{font-style:normal;font-size:.62rem;margin-left:4px;color:var(--muted)}
+.mx-tkrw.cost{background:var(--card2,rgba(255,255,255,.04));border-color:var(--line)}.mx-tkrw.cost b{color:var(--text,#fff)}
 .mx-tkd{font-size:.74rem;line-height:1.5;color:var(--muted);margin:10px 0 12px;word-break:break-word}.mx-tk .btn{margin-top:10px}
 .btn.mx-ld{pointer-events:none;opacity:.92;cursor:progress}.btn.mx-ld>span:last-child{margin-left:9px}
 .mx-spin{display:inline-block;width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(255,255,255,.28);border-top-color:#fff;border-right-color:#fff;animation:mxspin .7s linear infinite;vertical-align:-3px}
@@ -1639,7 +1645,16 @@ const D = {
   max_wd: ["Maximum withdrawal", "সর্বোচ্চ উত্তোলন"],
   review_withdraw: ["Review withdrawal", "উত্তোলন রিভিউ"],
   wd_history: ["Withdrawal history", "উত্তোলন ইতিহাস"],
-  wd_off: ["Withdrawals are currently unavailable.", "উত্তোলন এখন বন্ধ আছে।"],
+  wd_off: ["Withdrawals are temporarily paused by the administration. Your balance and any pending requests are safe.", "উত্তোলন সাময়িকভাবে বন্ধ রাখা হয়েছে। আপনার ব্যালেন্স ও পেন্ডিং রিকোয়েস্ট নিরাপদ আছে।"],
+  svc_deposit_off: ["Deposits are temporarily paused by the administration. Your balance and existing requests are not affected.", "ডিপোজিট সাময়িকভাবে বন্ধ রাখা হয়েছে। আপনার ব্যালেন্স ও আগের রিকোয়েস্ট অপরিবর্তিত আছে।"],
+  svc_withdraw_off: ["Withdrawals are temporarily paused by the administration. Your balance and pending requests are safe.", "উত্তোলন সাময়িকভাবে বন্ধ রাখা হয়েছে। আপনার ব্যালেন্স ও পেন্ডিং রিকোয়েস্ট নিরাপদ আছে।"],
+  svc_task_off: ["Community Tasks are temporarily paused by the administration. Please check back soon.", "কমিউনিটি টাস্ক সাময়িকভাবে বন্ধ আছে। কিছুক্ষণ পরে আবার দেখুন।"],
+  svc_giveaway_off: ["Giveaways are temporarily paused by the administration. Your entries and balances are not affected.", "গিভঅ্যাওয়ে সাময়িকভাবে বন্ধ আছে। আপনার এন্ট্রি ও ব্যালেন্স অপরিবর্তিত আছে।"],
+  wl_title: ["Daily withdrawal allowance", "আজকের উত্তোলন সীমা"],
+  wl_amt: ["Amount left today", "আজ আর উত্তোলনযোগ্য"],
+  wl_cnt: ["Requests left today", "আজ আর রিকোয়েস্ট বাকি"],
+  wl_amt_hit: ["Daily withdrawal amount limit reached. Remaining today: {0}", "আজকের উত্তোলনের পরিমাণ সীমা পূর্ণ। আজ বাকি: {0}"],
+  wl_cnt_hit: ["Daily withdrawal request limit reached. Try again tomorrow.", "আজকের উত্তোলন রিকোয়েস্টের সীমা পূর্ণ। আগামীকাল আবার চেষ্টা করুন।"],
   wd_need_refs: ["{0} referrals required to withdraw", "উত্তোলনের জন্য {0}টি রেফারেল প্রয়োজন"],
   wd_need_refs_sub: ["Invite at least {0} friends to unlock withdrawals.", "উত্তোলন আনলক করতে কমপক্ষে {0} জন বন্ধুকে আমন্ত্রণ জানান।"],
   wd_refs_done: ["{0} / {1} referrals", "{0} / {1} রেফারেল"],
@@ -1799,6 +1814,9 @@ const D = {
   src_vault: ["Vault reward", "ভল্ট রিওয়ার্ড"],
   src_task_created: ["Task created", "টাস্ক তৈরি"],
   src_other: ["Other", "অন্যান্য"],
+  src_giveaway: ["Giveaway prize", "গিভঅ্যাওয়ে পুরস্কার"],
+  src_giveaway_entry: ["Giveaway entry fee", "গিভঅ্যাওয়ে এন্ট্রি ফি"],
+  src_giveaway_refund: ["Giveaway refund", "গিভঅ্যাওয়ে রিফান্ড"],
   src_admin: ["Admin adjustment", "অ্যাডমিন সমন্বয়"],
   src_leaderboard: ["Leaderboard reward", "লিডারবোর্ড রিওয়ার্ড"],
   src_referral_pct: ["Referral commission", "রেফারেল কমিশন"],
@@ -1843,9 +1861,9 @@ const uid = String(tgUser.id);
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const num = v => { v = Number(v); return isFinite(v) ? v : 0; };
-const rnd = (v, d = 4) => { const p = Math.pow(10, d); return Math.round((num(v) + Number.EPSILON) * p) / p; };
+const rnd = (v, d = 6) => { const p = Math.pow(10, d); return Math.round((num(v) + Number.EPSILON) * p) / p; };
 const flr = (v, d) => { const p = Math.pow(10, d); return Math.floor(num(v) * p + 1e-9) / p; };
-const fmt = (v, d = 2) => num(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const fmt = (v, d = 6) => num(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const pad2 = n => String(n).padStart(2, '0');
 const fdate = ts => { const d = new Date(ts); return pad2(d.getDate()) + '/' + pad2(d.getMonth() + 1) + '/' + d.getFullYear(); };
 const ftime = ts => { const d = new Date(ts); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); };
@@ -1921,6 +1939,27 @@ function haptic() { try { if (tg && tg.HapticFeedback) tg.HapticFeedback.impactO
 const ACT = {}, INP = {};
 const FEAT_GATE = { twdConfirm: 'token', watchAd: 'ads', showBonus: 'dailyBonus', claimBonus: 'dailyBonus', doAdminTask: 'tasks', createTask: 'createTask', doActiveTask: 'tasks', claimRef: 'referral', claimVault: 'vault', applyPromo: 'promo', depOpen: 'deposit', depSubmit: 'deposit', wdReview: 'withdraw', wdConfirm: 'withdraw', openOp: 'token', opConfirm: 'token', ticketSubmit: 'support', ticketReply: 'support' };
 const featOn = k => ((S.cfg && S.cfg.features) || {})[k] !== false;
+/* ---- Emergency service control: Admin → Navigation & features → Emergency control (config/features/{deposit,withdraw,createTask,giveaway}; withdraw also honours config/withdrawEnabled) ---- */
+const svcOn = k => featOn(k) && (k !== 'withdraw' || (S.cfg || {}).withdrawEnabled !== false);
+const svcMsg = k => ({ deposit: 'svc_deposit_off', withdraw: 'svc_withdraw_off', createTask: 'svc_task_off', giveaway: 'svc_giveaway_off' }[k]) ? t({ deposit: 'svc_deposit_off', withdraw: 'svc_withdraw_off', createTask: 'svc_task_off', giveaway: 'svc_giveaway_off' }[k]) : t('feat_off');
+/* ---- Daily withdrawal control (config/withdrawLimits; project timezone = config/notif/tz, default Asia/Dhaka) ---- */
+const dayKey = ts => { try { return new Intl.DateTimeFormat('en-CA', { timeZone: ((S.cfg || {}).notif || {}).tz || 'Asia/Dhaka', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ts || Date.now())); } catch (e) { return new Date(ts || Date.now()).toISOString().slice(0, 10); } };
+const wdLim = () => { const c = (S.cfg || {}).withdrawLimits || {}; return { amtOn: c.amountOn === true && num(c.maxAmount) > 0, max: num(c.maxAmount), cntOn: c.countOn === true && Math.floor(num(c.maxCount)) > 0, maxC: Math.floor(num(c.maxCount)) }; };
+function wdUsage() {
+  const L = wdLim(), today = dayKey(), h = Object.values((S.user && S.user.withdrawHistory) || {}).filter(Boolean);
+  const cnt = h.filter(x => dayKey(x.timestamp) === today && String(x.status || 'pending') !== 'rejected').length;   /* pending + completed count; rejected do not */
+  const amt = h.filter(x => (x.status === 'approved' || x.status === 'completed') && dayKey(x.processedAt || x.timestamp) === today).reduce((a, x) => a + num(x.amount), 0);   /* only completed count */
+  return { L, cnt, amt, cntLeft: L.cntOn ? Math.max(0, L.maxC - cnt) : null, amtLeft: L.amtOn ? Math.max(0, rnd(L.max - amt)) : null };
+}
+/* atomic reservation of one request slot (Firebase transaction) + soft amount check; counters live in withdrawUsage/{uid}/{day}. Client-side only — see report. */
+async function wdReserve(amount) {
+  const U = wdUsage(), L = U.L; if (!L.amtOn && !L.cntOn) return { ok: true, day: null, cnt: false };
+  const day = dayKey();
+  if (L.amtOn) { const a = num((await db.ref('withdrawUsage/' + uid + '/' + day + '/amount').once('value')).val()), used = Math.max(a, U.amt); if (used + amount > L.max + 1e-9) return { ok: false, why: 'amt', left: Math.max(0, rnd(L.max - used)) }; }
+  if (L.cntOn) { const r = await db.ref('withdrawUsage/' + uid + '/' + day + '/count').transaction(c => { const n = c == null ? U.cnt : Math.max(0, num(c)); if (n >= L.maxC) return; return n + 1; }); if (!r.committed) return { ok: false, why: 'cnt' }; }
+  return { ok: true, day, cnt: L.cntOn };
+}
+async function wdRelease(r) { if (r && r.ok && r.cnt && r.day) { try { await db.ref('withdrawUsage/' + uid + '/' + r.day + '/count').transaction(c => Math.max(0, num(c) - 1)); } catch (e) {} } }
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');
   if (!el) return;
@@ -2033,8 +2072,8 @@ function showBanScreen(reason) {
 const FIELD = { main: 'balance', task: 'taskBalance', token: 'tokenBalance' };
 function adjust(path, delta) {
   return db.ref(path).transaction(cur => {
-    if (cur === null) return delta >= 0 ? rnd(delta, 6) : null;
-    const n = rnd(num(cur) + delta, 6);
+    if (cur === null) return delta >= 0 ? rnd(delta) : null;
+    const n = rnd(num(cur) + delta);
     if (n < -1e-9) return;               /* never allow negative balances */
     return n;
   }).then(r => r.committed && r.snapshot.exists()).catch(() => false);
@@ -2100,7 +2139,7 @@ const NT = (() => {
   const tsymD = () => ((cfg().token || {}).symbol) || 'TOKEN';
   const host = { selfUid: () => '', selfSettings: () => null, lang: () => null };
   const nf = (v, min, max) => { const x = Number(v); if (!isFinite(x)) return String(v == null ? '' : v); return x.toLocaleString('en-US', { minimumFractionDigits: min, maximumFractionDigits: max }); };
-  const n2 = (v, dp) => nf(v, 0, dp == null ? 2 : dp);
+  const n2 = (v, dp) => nf(v, 0, dp == null ? 6 : dp);
   const P = v => nf(v, 2, 6);
   const on = kind => (nc().auto || {})[kind] !== false;
   const when = ts => { try { return new Date(ts || Date.now()).toLocaleString('en-GB', { timeZone: nc().tz || 'Asia/Dhaka', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }); } catch (e) { return new Date(ts || Date.now()).toISOString().slice(0, 16).replace('T', ' '); } };
@@ -2170,7 +2209,7 @@ const NT = (() => {
       fields: [[c.l('Event', 'ইভেন্ট'), d.title], [c.l('Reward', 'রিওয়ার্ড'), d.reward ? (d.unit === 'token' ? c.TA(d.reward, d.tsym) : c.A(d.reward)) : ''], [c.l('Ends', 'শেষ হবে'), d.endsAt ? when(d.endsAt) : '']],
       note: d.desc ? String(d.desc).slice(0, 400) : c.l('Open the app to join the event.', 'ইভেন্টে যোগ দিতে অ্যাপ খুলুন।') }),
     task_new: (d, c) => ({ cat: 'task', emoji: '🎯', status: 'info', ref: d.id, title: c.l('New task available', 'নতুন টাস্ক পাওয়া যাচ্ছে'),
-      fields: [[c.l('Task', 'টাস্ক'), d.title], [c.l('Reward', 'রিওয়ার্ড'), d.reward ? c.A(d.reward) : ''], [c.l('Type', 'ধরন'), d.type]],
+      fields: [[c.l('Task', 'টাস্ক'), d.title], [c.l('Reward', 'রিওয়ার্ড'), d.reward ? (d.unit === 'token' ? c.TA(d.reward, d.tsym) : c.A(d.reward)) : ''], [c.l('Type', 'ধরন'), d.type]],
       note: c.l('Open the Earn tab to complete it.', 'সম্পন্ন করতে Earn ট্যাব খুলুন।') }),
     reftask_new: (d, c) => ({ cat: 'referral', emoji: '👥', status: 'info', ref: d.id, title: c.l('New referral task', 'নতুন রেফারেল টাস্ক'),
       fields: [[c.l('Target', 'লক্ষ্য'), d.title], [c.l('Referrals required', 'প্রয়োজনীয় রেফার'), d.required], [c.l('Reward', 'রিওয়ার্ড'), d.reward ? c.A(d.reward) : '']],
@@ -2181,7 +2220,7 @@ const NT = (() => {
       fields: [[c.l('Task', 'টাস্ক'), d.title], [c.l('Type', 'ধরন'), d.type], [c.l('Task ID', 'টাস্ক আইডি'), d.id, 1], [c.l('Status', 'স্ট্যাটাস'), c.ST('completed')]],
       note: c.l('Great job! Your task was completed.', 'চমৎকার! আপনার টাস্ক সম্পন্ন হয়েছে।') }),
     task_reward: (d, c) => ({ cat: 'earning', emoji: '💰', status: 'success', ref: d.id, title: c.l('Task reward credited', 'টাস্ক রিওয়ার্ড জমা হয়েছে'),
-      fields: [[c.l('Task', 'টাস্ক'), d.title], [c.l('Reward', 'রিওয়ার্ড'), c.A(d.reward)], [c.l('Task ID', 'টাস্ক আইডি'), d.id, 1], [c.l('Status', 'স্ট্যাটাস'), c.ST('credited')]],
+      fields: [[c.l('Task', 'টাস্ক'), d.title], [c.l('Reward', 'রিওয়ার্ড'), d.unit === 'token' ? c.TA(d.reward, d.tsym) : c.A(d.reward)], [c.l('Task ID', 'টাস্ক আইডি'), d.id, 1], [c.l('Status', 'স্ট্যাটাস'), c.ST('credited')]],
       note: c.l('The reward was added to your balance.', 'রিওয়ার্ড আপনার ব্যালেন্সে যোগ হয়েছে।') }),
     ref_new: (d, c) => ({ cat: 'referral', emoji: '🎉', status: 'success', ref: d.id, title: c.l('New referral joined', 'নতুন রেফারেল যুক্ত হয়েছে'),
       fields: [[c.l('Friend', 'বন্ধু'), d.name], [c.l('Total referrals', 'মোট রেফারেল'), d.count]],
@@ -2190,7 +2229,7 @@ const NT = (() => {
       fields: [[c.l('Reason', 'কারণ'), d.title || d.name], [c.l('Reward', 'রিওয়ার্ড'), c.A(d.reward)], [c.l('Status', 'স্ট্যাটাস'), c.ST('credited')]],
       note: c.l('The reward was added to your balance.', 'রিওয়ার্ড আপনার ব্যালেন্সে যোগ হয়েছে।') }),
     gw_joined: (d, c) => ({ cat: 'event', emoji: '🎟️', status: 'info', ref: d.id, title: c.l('Joined giveaway', 'গিভঅ্যাওয়েতে অংশ নিয়েছেন'),
-      fields: [[c.l('Giveaway', 'গিভঅ্যাওয়ে'), d.title], [c.l('Prize', 'পুরস্কার'), d.reward ? c.A(d.reward) : ''], [c.l('Status', 'স্ট্যাটাস'), c.l('Joined', 'অংশগ্রহণ করেছেন')]], note: c.l('Good luck! Winners are announced after the giveaway ends.', 'শুভকামনা! গিভঅ্যাওয়ে শেষে বিজয়ী ঘোষণা করা হবে।') }),
+      fields: [[c.l('Giveaway', 'গিভঅ্যাওয়ে'), d.title], [c.l('Prize', 'পুরস্কার'), d.reward ? (d.unit === 'token' ? c.TA(d.reward, d.tsym) : c.A(d.reward)) : ''], [c.l('Entry fee', 'এন্ট্রি ফি'), num(d.fee) > 0 ? (d.feeUnit === 'token' ? c.TA(d.fee, d.tsym) : c.A(d.fee)) : ''], [c.l('Status', 'স্ট্যাটাস'), c.l('Joined', 'অংশগ্রহণ করেছেন')]], note: c.l('Good luck! Winners are announced after the giveaway ends.', 'শুভকামনা! গিভঅ্যাওয়ে শেষে বিজয়ী ঘোষণা করা হবে।') }),
     event_joined: (d, c) => ({ cat: 'event', emoji: '🎟️', status: 'info', ref: d.id, title: c.l('Joined event', 'ইভেন্টে যোগ দিয়েছেন'),
       fields: [[c.l('Event', 'ইভেন্ট'), d.title], [c.l('Event ID', 'ইভেন্ট আইডি'), d.id, 1]], note: c.l('You are in. Reward details will follow.', 'আপনি অংশগ্রহণ করেছেন। রিওয়ার্ডের তথ্য পরে জানানো হবে।') }),
     event_reward: (d, c) => ({ cat: 'reward', emoji: '🎁', status: 'success', ref: d.id, title: c.l('Event reward received', 'ইভেন্ট রিওয়ার্ড পেয়েছেন'),
@@ -2332,8 +2371,8 @@ function getWithdrawChargePct() {
 }
 function calcCharge(amount) {
   const pct = getWithdrawChargePct();
-  const charge = +((Number(amount) * pct) / 100).toFixed(2);
-  const receive = +(Number(amount) - charge).toFixed(2);
+  const charge = rnd((Number(amount) * pct) / 100, 6);
+  const receive = rnd(Number(amount) - charge, 6);
   return { pct, charge, receive };
 }
 
@@ -2450,9 +2489,9 @@ function nTok(i) {
   const sy = esc(i.tokenSymbol || tsym());
   const u = a => a === 'token' ? sy : sym();
   let disp = '', tone = '';
-  if (i.type === 'buy') { disp = '+' + fmt(i.amountOut, 4) + ' ' + sy; tone = 'pos'; }
-  else if (i.type === 'sell') { disp = '-' + fmt(i.amountIn, 4) + ' ' + sy; tone = 'neg'; }
-  else { disp = fmt(i.amountIn, i.source === 'token' ? 4 : 2) + ' ' + u(i.source) + ' → ' + fmt(i.amountOut, i.destination === 'token' ? 4 : 2) + ' ' + u(i.destination); }
+  if (i.type === 'buy') { disp = '+' + fmt(i.amountOut) + ' ' + sy; tone = 'pos'; }
+  else if (i.type === 'sell') { disp = '-' + fmt(i.amountIn) + ' ' + sy; tone = 'neg'; }
+  else { disp = fmt(i.amountIn) + ' ' + u(i.source) + ' → ' + fmt(i.amountOut) + ' ' + u(i.destination); }
   return { key: 'tok_' + i.txId, id: i.txId, cat: i.type, title: t('tk_' + i.type), ts: i.timestamp || 0, status: i.status || 'pending', disp, tone, kind: 'token', raw: i };
 }
 function nLed(i) {
@@ -2597,7 +2636,7 @@ function renderHome() {
     '<div class="sx"><span>' + L2('Total referrals', 'মোট রেফার') + '</span><i class="fas fa-link"></i><b>' + skv(String(num(u.referrals))) + '</b></div></div>';
 
   h += welcomeHtml();
-  h += '<div class="pad">' + '<div class="card bal-mini tok" style="margin:0"><div class="ic"><i class="fas fa-coins"></i></div><div class="bal-lab" style="margin-top:8px">' + t('token_bal') + '</div><div class="bal-amt"><span class="' + sk + '">' + (r ? fmt(u.tokenBalance, 4) : '0000.0000') + '</span></div><span class="tiny">' + (r && tk !== 'none' && tprice() > 0 ? '≈ ' + fmt(tokenValue()) + ' ' + sym() : esc(tsym())) + '</span></div></div>';
+  h += '<div class="pad">' + '<div class="card bal-mini tok" style="margin:0"><div class="ic"><i class="fas fa-coins"></i></div><div class="bal-lab" style="margin-top:8px">' + t('token_bal') + '</div><div class="bal-amt"><span class="' + sk + '">' + (r ? fmt(u.tokenBalance) : '0000.0000') + '</span></div><span class="tiny">' + (r && tk !== 'none' && tprice() > 0 ? '≈ ' + fmt(tokenValue()) + ' ' + sym() : esc(tsym())) + '</span></div></div>';
 
   if (tk !== 'none') {
     const pc = priceChange();
@@ -2718,18 +2757,18 @@ function renderWallet() {
   let h = '<div class="top"><div><h1 class="h1">' + t('nav_wallet') + '</h1><div class="tiny">' + t('wallet_sub') + '</div></div><button class="iconbtn" data-act="openSub" data-id="history"><i class="fas fa-receipt"></i></button></div>';
   /* 1 · Main Balance */
   h += '<div class="wc wc-main"><div class="wc-h"><span class="wc-ic"><i class="fas fa-wallet"></i></span><div class="wc-t"><div class="wc-l">' + t('main_bal') + '</div><div class="tiny">' + t('wallet_main_hint') + '</div></div><span class="wc-cur">' + sym() + '</span></div>' +
-    '<div class="wc-a"><span class="' + sk + '">' + (r ? fmt(u.balance, 2) : '0000.00') + '</span> <small>' + sym() + '</small></div>' +
+    '<div class="wc-a"><span class="' + sk + '">' + (r ? fmt(u.balance) : '0000.00') + '</span> <small>' + sym() + '</small></div>' +
     '<div class="wc-btns"><button class="btn" data-act="openSub" data-id="deposit"><i class="fas fa-arrow-down"></i> ' + t('deposit') + '</button><button class="btn gold" data-act="openSub" data-id="withdraw"><i class="fas fa-arrow-up"></i> ' + t('withdraw') + '</button></div></div>';
   /* 2 · Task Balance */
   if (showTask) h += '<div class="wc wc-task"><div class="wc-h"><span class="wc-ic"><i class="fas fa-layer-group"></i></span><div class="wc-t"><div class="wc-l">' + t('task_bal') + '</div><div class="tiny">' + t('task_bal_hint') + '</div></div><span class="wc-cur">' + sym() + '</span></div>' +
-    '<div class="wc-a"><span class="' + sk + '">' + (r ? fmt(u.taskBalance, 2) : '0000.00') + '</span> <small>' + sym() + '</small></div>' +
+    '<div class="wc-a"><span class="' + sk + '">' + (r ? fmt(u.taskBalance) : '0000.00') + '</span> <small>' + sym() + '</small></div>' +
     '<div class="wc-kv"><span>' + t('total_earned') + '</span><b>' + skv(fmt(u.totalEarned) + ' ' + sym()) + '</b></div></div>';
   /* 3 · Token Balance */
   if (showTok) {
     const live = tst !== 'none' && tprice() > 0, d = priceDp();
     const b = id => { const st = opState(id); return '<button class="btn ' + (id === 'buy' ? '' : 'ghost') + '"' + (st === 'on' ? '' : ' disabled') + ' data-act="openOp" data-id="' + id + '"><i class="fas ' + ({ buy: 'fa-cart-plus', sell: 'fa-hand-holding-dollar', swap: 'fa-right-left' })[id] + '"></i> ' + t('tk_' + id) + '</button>'; };
     h += '<div class="wc wc-tok"><div class="wc-h"><span class="wc-ic tk">' + (tst !== 'none' ? tokLogo() : '<i class="fas fa-coins"></i>') + '</span><div class="wc-t"><div class="wc-l">' + t('token_bal') + '</div><div class="tiny">' + esc(tname()) + '</div></div><span class="wc-cur">' + esc(tsym()) + '</span></div>' +
-      '<div class="wc-a"><span class="' + sk + '">' + (r ? fmt(u.tokenBalance, 4) : '0000.0000') + '</span> <small>' + esc(tsym()) + '</small></div>' +
+      '<div class="wc-a"><span class="' + sk + '">' + (r ? fmt(u.tokenBalance) : '0000.0000') + '</span> <small>' + esc(tsym()) + '</small></div>' +
       (live ? '<div class="wc-kv"><span>' + L2('Market value', 'মার্কেট ভ্যালু') + '</span><b class="pos js-mk-val">' + (r ? fmt(tokenValue()) + ' ' + sym() : '—') + '</b></div><div class="wc-kv"><span>' + L2('Live price', 'লাইভ প্রাইস') + '</span><b><span class="js-mk-price">' + fmt(tprice(), d) + '</span> ' + sym() + '</b></div>' : '') +
       (tst === 'on' ? '<div class="wc-btns three">' + b('buy') + b('sell') + b('swap') + '</div>' : (tst === 'off' ? '<div class="tiny" style="margin-top:10px">' + t('tk_off_msg') + '</div>' : '')) + '</div>';
   }
@@ -2928,15 +2967,15 @@ SUBS.txdetail = {
       if (r.adminNote) h += '</div><div class="note"><i class="fas fa-comment-dots"></i><span>' + esc(r.adminNote) + '</span></div><div class="card" style="display:none">';
     } else if (x.kind === 'withdraw') {
       const pct = r.chargePct !== undefined ? num(r.chargePct) : getWithdrawChargePct();
-      const chg = r.chargeAmount !== undefined ? num(r.chargeAmount) : +(num(r.amount) * pct / 100).toFixed(2);
-      const fin = r.finalAmount !== undefined ? num(r.finalAmount) : +(num(r.amount) - chg).toFixed(2);
+      const chg = r.chargeAmount !== undefined ? num(r.chargeAmount) : rnd(num(r.amount) * pct / 100, 6);
+      const fin = r.finalAmount !== undefined ? num(r.finalAmount) : rnd(num(r.amount) - chg, 6);
       h += kv(t('method'), esc(r.method || '—')) + kv(t('account'), esc(r.account || '—')) + kv(t('requested'), fmt(r.amount) + ' ' + sym()) + kv(t('charge') + ' (' + pct + '%)', '- ' + fmt(chg) + ' ' + sym(), 'neg') + kv(t('final_amount'), fmt(fin) + ' ' + sym(), 'pos') + kv(t('source'), t('main_bal')) +
         '</div><div class="card"><div class="card-t"><i class="fas fa-timeline"></i> ' + t('wd_tracking') + '</div>' + wdTimeline(x.status);
     } else if (x.kind === 'token') {
       const sy = esc(r.tokenSymbol || tsym()), un = a => a === 'token' ? sy : sym();
       h += kv(t('type'), t('tk_' + r.type)) + kv(t('source'), t('as_' + r.source)) + kv(t('destination'), t('as_' + r.destination)) +
-        kv(t('amount_in'), fmt(r.amountIn, r.source === 'token' ? 4 : 2) + ' ' + un(r.source)) + kv(t('amount_out'), fmt(r.amountOut, r.destination === 'token' ? 4 : 2) + ' ' + un(r.destination), 'pos') +
-        kv(t('rate_used'), '1 ' + sy + ' = ' + fmt(r.rate, 6) + ' ' + sym()) + kv(t('fee') + ' (' + num(r.feePct) + '%)', fmt(r.fee, r.destination === 'token' ? 4 : 2) + ' ' + un(r.destination), 'neg');
+        kv(t('amount_in'), fmt(r.amountIn) + ' ' + un(r.source)) + kv(t('amount_out'), fmt(r.amountOut) + ' ' + un(r.destination), 'pos') +
+        kv(t('rate_used'), '1 ' + sy + ' = ' + fmt(r.rate) + ' ' + sym()) + kv(t('fee') + ' (' + num(r.feePct) + '%)', fmt(r.fee) + ' ' + un(r.destination), 'neg');
       if (r.failReason) h += kv(t('reason'), esc(r.failReason));
     } else {
       h += kv(t('source'), srcLabel(r.source)) + kv(t('amount'), x.disp) + (r.ref ? kv(t('reference'), esc(r.ref)) : '') + (r.note ? kv(t('note'), esc(r.note)) : '');
@@ -3259,7 +3298,7 @@ const tsym = () => (TKC() && TKC().symbol) || 'TOKEN';
 const tname = () => (TKC() && TKC().name) || t('token');
 const priceDp = () => { const p = tprice(); return p >= 100 ? 2 : p >= 1 ? 4 : 6; };
 const tokenValue = () => num(S.user.tokenBalance) * tprice();
-const DP = a => a === 'token' ? 4 : 2;
+const DP = a => 6;
 const unitTxt = a => a === 'token' ? tsym() : a === 'task' ? sym() + ' (' + t('task_bal_short') + ')' : sym();
 const opCfg = type => { const c = TKC(); return (c && c[type] && typeof c[type] === 'object') ? c[type] : {}; };
 function tokLogo() { const c = TKC(); return (c && c.logo && safeUrl(c.logo)) ? '<img src="' + esc(c.logo) + '" onerror="this.remove()">' : '<i class="fas fa-coins"></i>'; }
@@ -3323,14 +3362,14 @@ function marketCard() {
     '<div class="tkx-lab"><span>' + t('cur_price') + '</span><span class="tkx-live"><i></i>' + L2('LIVE', 'লাইভ') + '</span></div>' +
     '<div class="mk-price num"><span class="js-mk-price">' + (p > 0 ? fmt(p, d) : '—') + '</span> <small>' + sym() + '</small></div>' +
     (candleList(40, 1).length ? mkChartHtml() : priceChartHtml()) + rangeHtml() +
-    '<div class="tkx-wal"><div class="sh-box"><span>' + L2('Your holdings', 'আপনার হোল্ডিং') + '</span><b>' + (r ? fmt(own, 4) : '—') + ' <small>' + esc(tsym()) + '</small></b></div>' +
+    '<div class="tkx-wal"><div class="sh-box"><span>' + L2('Your holdings', 'আপনার হোল্ডিং') + '</span><b>' + (r ? fmt(own) : '—') + ' <small>' + esc(tsym()) + '</small></b></div>' +
     '<div class="sh-box"><span>' + t('est_value') + '</span><b class="pos">' + (r && p > 0 ? fmt(tokenValue()) : '—') + ' <small>' + esc(sym()) + '</small></b></div></div>' +
     '<div style="margin-top:12px">' + priceSrcLabel() + '</div></div>';
 }
 function holdingsCard() {
   const u = S.user, r = S.userReady;
   return '<div class="card"><div class="card-t"><i class="fas fa-gem"></i> ' + t('your_holdings') + '</div>' +
-    kv(t('token_bal'), skv(fmt(u.tokenBalance, 4) + ' ' + esc(tsym()))) + kv(t('cur_price'), tprice() > 0 ? fmt(tprice(), priceDp()) + ' ' + sym() : '—') +
+    kv(t('token_bal'), skv(fmt(u.tokenBalance) + ' ' + esc(tsym()))) + kv(t('cur_price'), tprice() > 0 ? fmt(tprice(), priceDp()) + ' ' + sym() : '—') +
     kv(t('est_value'), r && tprice() > 0 ? '<span class="pos">' + fmt(tokenValue()) + ' ' + sym() + '</span>' : (r ? '—' : skv(''))) + '</div>';
 }
 function unavailable(st) { return '<div class="card" style="margin-top:4px">' + emptyHtml(st === 'off' ? 'fa-screwdriver-wrench' : 'fa-gear', t(st === 'off' ? 'tk_off_msg' : 'tk_none_msg')) + '</div>'; }
@@ -3346,7 +3385,7 @@ function renderToken() {
   const icmap = { buy: 'fa-cart-plus', sell: 'fa-hand-holding-dollar', swap: 'fa-right-left', transfer: 'fa-paper-plane' };
   h += '<div class="sec"><span>' + t('tk_ops') + '</span></div><div class="tkx-ops">' + ops.map(o => {
     const s2 = opState(o[0]);
-    return '<button class="tkx-op ' + (s2 === 'on' ? '' : 'off') + '" data-act="openOp" data-id="' + o[0] + '"><i class="fas ' + o[1] + '"></i><b>' + t('tk_' + o[0]) + '</b><small>' + (s2 === 'on' ? fmt(opRate(o[0]), 4) : t('tk_unavail')) + '</small></button>';
+    return '<button class="tkx-op ' + (s2 === 'on' ? '' : 'off') + '" data-act="openOp" data-id="' + o[0] + '"><i class="fas ' + o[1] + '"></i><b>' + t('tk_' + o[0]) + '</b><small>' + (s2 === 'on' ? fmt(opRate(o[0])) : t('tk_unavail')) + '</small></button>';
   }).join('') + '</div><div class="pad grid2" style="padding-top:0">' + extra + '</div>';
   const fl = ['all', 'buy', 'sell', 'swap', 'transfer'];
   h += '<div class="sec"><span>' + t('tk_activity') + '</span><a data-act="openSub" data-id="history" data-p="buy" style="cursor:pointer">' + t('view_all') + '</a></div><div class="chips">' + fl.map(f => '<button class="chip ' + (TKF === f ? 'on' : '') + '" data-act="tkf" data-id="' + f + '">' + (f === 'all' ? t('all') : t('tk_' + f)) + '</button>').join('') + '</div>';
@@ -3397,14 +3436,14 @@ function quote(type, src, dst, amtRaw) {
   const out = flr(gross * (1 - pct / 100) - gasD, dpD), fee = rnd(gross - out, dpD + 2);
   if (!(out > 0)) { q.err = t('err_small'); return q; }
   q.gross = rnd(gross, 8); q.out = out; q.fee = fee; q.gas = rnd(gasD, dpD + 2);
-  q.tokenQty = src === 'token' ? q.amt : rnd(gross, 4);
-  q.cashValue = src === 'token' ? rnd(gross, 4) : q.amt;
+  q.tokenQty = src === 'token' ? q.amt : rnd(gross);
+  q.cashValue = src === 'token' ? rnd(gross) : q.amt;
   q.ok = true; return q;
 }
 function qLines(q) {
   const dpS = DP(q.src), dpD = DP(q.dst);
   return kv(q.type === 'buy' ? t('total_payable') : t('you_send'), fmt(q.amt, dpS) + ' ' + unitTxt(q.src)) +
-    kv(L2('Market price', 'মার্কেট প্রাইস'), '1 ' + esc(tsym()) + ' = ' + fmt(q.rate, 6) + ' ' + sym()) +
+    kv(L2('Market price', 'মার্কেট প্রাইস'), '1 ' + esc(tsym()) + ' = ' + fmt(q.rate) + ' ' + sym()) +
     kv(t('fee') + ' (' + q.feePct + '%' + (q.gas > 0 ? ' + ' + L2('gas', 'গ্যাস') : '') + ')', '- ' + fmt(q.fee, dpD) + ' ' + unitTxt(q.dst), 'neg') +
     kv(q.type === 'buy' ? t('est_tokens') : t('est_receive'), fmt(q.out, dpD) + ' ' + unitTxt(q.dst), 'pos');
 }
@@ -3422,7 +3461,7 @@ function renderOp(type) {
   if (st !== 'on') return unavailable(st);
   const o = opCfg(type), s = opSides(type), src = s[0], dst = s[1], dpS = DP(src);
   let pct = opFeeOn(o) ? num(o.feePct !== undefined ? o.feePct : o.fee) : 0;
-  let h = '<div class="card hero" style="margin-top:4px"><div class="tiny">' + L2('Live market price', 'লাইভ মার্কেট প্রাইস') + '</div><div class="mk-price num"><span class="js-mk-price">' + fmt(tprice(), priceDp()) + '</span> <small>' + sym() + '</small></div>' + kv(t('fee'), pct + '%') + (opGasCur(o) > 0 ? kv(L2('Gas fee', 'গ্যাস ফি'), fmt(opGasCur(o), 4) + ' ' + sym()) : '') +
+  let h = '<div class="card hero" style="margin-top:4px"><div class="tiny">' + L2('Live market price', 'লাইভ মার্কেট প্রাইস') + '</div><div class="mk-price num"><span class="js-mk-price">' + fmt(tprice(), priceDp()) + '</span> <small>' + sym() + '</small></div>' + kv(t('fee'), pct + '%') + (opGasCur(o) > 0 ? kv(L2('Gas fee', 'গ্যাস ফি'), fmt(opGasCur(o)) + ' ' + sym()) : '') +
     kv(t('min_amt'), num(o.min) > 0 ? fmt(o.min, dpS) + ' ' + unitTxt(src) : '—') + kv(t('max_amt'), num(o.max) > 0 ? fmt(o.max, dpS) + ' ' + unitTxt(src) : '—') + '</div><div class="card">';
   if (type === 'transfer') {
     h += '<div class="field"><label>' + t('destination') + '</label></div><div class="seg c2">' +
@@ -3452,7 +3491,7 @@ function opUpdate() {
 function opBalRefresh() {
   if (opState(OP.type) !== 'on' && $('opAmt')) { renderSub(false); return; }
   const a = $('opAvail'); if (!a) return;
-  const s = opSides(OP.type); a.innerText = fmt(S.user[FIELD[s[0]]], DP(s[0])) + ' ' + unitTxt(s[0]);
+  const s = opSides(OP.type); a.innerText = fmt(S.user[FIELD[s[0]]]) + ' ' + unitTxt(s[0]);
   opUpdate();
 }
 INP.opAmt = () => opUpdate();
@@ -3535,7 +3574,7 @@ async function finalizeTok(rec, status, reason) {
   try { await db.ref('tokenHistory/' + uid + '/' + rec.txId).set(rec); } catch (e) {}
   try { const r = await db.ref('tokenTransactions/' + rec.txId + '/statsApplied').transaction(c => c ? undefined : true); if (r.committed) await applyStats(rec); } catch (e) {}
   const un = a => a === 'token' ? rec.tokenSymbol : sym();
-  if (status === 'completed') notify('token', t('tk_notif_ok', t('tk_' + rec.type)), fmt(rec.amountIn, DP(rec.source)) + ' ' + un(rec.source) + ' → ' + fmt(rec.amountOut, DP(rec.destination)) + ' ' + un(rec.destination) + '\n' + t('tx_id') + ': ' + rec.txId, 'tok_' + rec.txId);
+  if (status === 'completed') notify('token', t('tk_notif_ok', t('tk_' + rec.type)), fmt(rec.amountIn) + ' ' + un(rec.source) + ' → ' + fmt(rec.amountOut) + ' ' + un(rec.destination) + '\n' + t('tx_id') + ': ' + rec.txId, 'tok_' + rec.txId);
   else notify('token', t('tk_notif_fail', t('tk_' + rec.type)), (rec.failReason || '') + '\n' + t('tx_id') + ': ' + rec.txId, 'tok_' + rec.txId);
 }
 /* Analytics counters for the Admin panel: total tx, unique users, quantity, value, success/failed. */
@@ -3546,10 +3585,10 @@ async function applyStats(rec) {
     s.count = (s.count || 0) + 1;
     if (ok) {
       s.completedCount = (s.completedCount || 0) + 1;
-      s.totalTokens = rnd((s.totalTokens || 0) + num(rec.tokenQuantity), 6);
-      s.totalValue = rnd((s.totalValue || 0) + num(rec.cashValue), 4);
-      s.totalFees = rnd((s.totalFees || 0) + num(rec.fee), 6);
-      if (rec.type === 'transfer') { if (rec.destination === 'main') s.toMainTokens = rnd((s.toMainTokens || 0) + num(rec.tokenQuantity), 6); else s.toTaskTokens = rnd((s.toTaskTokens || 0) + num(rec.tokenQuantity), 6); }
+      s.totalTokens = rnd((s.totalTokens || 0) + num(rec.tokenQuantity));
+      s.totalValue = rnd((s.totalValue || 0) + num(rec.cashValue));
+      s.totalFees = rnd((s.totalFees || 0) + num(rec.fee));
+      if (rec.type === 'transfer') { if (rec.destination === 'main') s.toMainTokens = rnd((s.toMainTokens || 0) + num(rec.tokenQuantity)); else s.toTaskTokens = rnd((s.toTaskTokens || 0) + num(rec.tokenQuantity)); }
     } else s.failedCount = (s.failedCount || 0) + 1;
     s.updatedAt = Date.now(); return s;
   });
@@ -3561,7 +3600,7 @@ async function applyStats(rec) {
 function showTokResult(rec) {
   const ok = rec.status === 'completed', un = a => a === 'token' ? esc(rec.tokenSymbol) : sym();
   openSheet('<div class="res"><div class="big ' + (ok ? 'ok' : 'bad') + '"><i class="fas fa-' + (ok ? 'check' : 'xmark') + '"></i></div><h3>' + (ok ? t('tk_success') : t('tk_failed')) + '</h3></div><div class="qbox">' +
-    kv(t('tx_id'), esc(rec.txId)) + kv(t('you_send'), fmt(rec.amountIn, DP(rec.source)) + ' ' + un(rec.source)) + kv(ok ? t('you_got') : t('status'), ok ? fmt(rec.amountOut, DP(rec.destination)) + ' ' + un(rec.destination) : stLabel('failed'), ok ? 'pos' : 'neg') + (rec.failReason ? kv(t('reason'), esc(rec.failReason)) : '') + '</div>' +
+    kv(t('tx_id'), esc(rec.txId)) + kv(t('you_send'), fmt(rec.amountIn) + ' ' + un(rec.source)) + kv(ok ? t('you_got') : t('status'), ok ? fmt(rec.amountOut) + ' ' + un(rec.destination) : stLabel('failed'), ok ? 'pos' : 'neg') + (rec.failReason ? kv(t('reason'), esc(rec.failReason)) : '') + '</div>' +
     '<div class="btns"><button class="btn ghost" data-act="closeSheet">' + t('done') + '</button><button class="btn" data-act="openSub" data-id="txdetail" data-p="tok_' + esc(rec.txId) + '">' + t('details') + '</button></div>');
 }
 
@@ -3613,6 +3652,7 @@ INP.depShot = async el => {
   try { DEP.shot = await compressImage(f, 1200, 0.7); $('depShotLbl').innerText = '✅ ' + f.name; $('depShotBtn').classList.add('has'); } catch (e) { toast(t('img_fail')); }
 };
 ACT.depSubmit = async () => {
+  if (!svcOn('deposit')) return toast(svcMsg('deposit'));
   if (!DEP.m) return;
   const amount = Number($('depAmt').value), txId = $('depTx').value.trim();
   if (!(amount > 0)) return toast(t('dep_need_amt'));
@@ -3642,6 +3682,7 @@ SUBS.withdraw = {
       '<div id="wd-notice" class="note warn" hidden style="margin:4px 16px 14px"><i class="fas fa-bullhorn"></i><span id="wd-notice-t"></span></div>' +
       '<div class="card" id="wd-gate" hidden><div class="card-t"><i class="fas fa-lock" style="color:var(--warn)"></i> <span id="wd-gate-t"></span></div><p class="tiny" id="wd-gate-s"></p><div class="pbar"><b id="wd-gate-bar" style="width:0"></b></div><div class="tiny" id="wd-gate-c"></div><div class="sp"></div><button class="btn ghost" data-act="goEarn" data-id="refer"><i class="fab fa-telegram-plane"></i> ' + t('refer_now') + '</button></div>' +
       '<div class="wx-hero"><div class="wx-ey"><i class="fas fa-vault"></i> ' + L2('Available to withdraw', 'উত্তোলনযোগ্য ব্যালেন্স') + '</div><div class="wx-bal"><b id="wd-avail"></b></div><div class="wx-chips"><span><i class="fas fa-arrow-down-short-wide"></i> ' + t('min_wd') + ' <b id="wd-min"></b></span><span><i class="fas fa-arrow-up-wide-short"></i> ' + t('max_wd') + ' <b id="wd-max"></b></span></div></div>' +
+      '<div class="card" id="wd-limit" hidden></div>' +
       '<div class="card wx-form" id="wd-form"><div class="card-t"><i class="fas fa-money-bill-transfer"></i> ' + t('withdraw_funds') + '</div>' +
       '<div class="wx-lab"><i class="fas fa-building-columns"></i> ' + L2('Payment method', 'পেমেন্ট মেথড') + '</div><div class="field"><select class="inp" id="wd-method"></select></div>' +
       '<div class="wx-lab"><i class="fas fa-id-card"></i> ' + L2('Account / number', 'অ্যাকাউন্ট / নম্বর') + '</div><div class="field"><input class="inp" id="wd-account" data-i18n-ph="wd_account_ph"></div>' +
@@ -3655,7 +3696,7 @@ SUBS.withdraw = {
 };
 function wdRefresh(first) {
   if (!$('wd-form')) return;
-  const c = S.cfg, u = S.user, enabled = c.withdrawEnabled !== false;
+  const c = S.cfg, u = S.user, enabled = svcOn('withdraw');
   const refs = num(u.referrals), need = num(c.withdrawRefRequired || 5);
   const gated = enabled && refs < need;
   $('wd-off').hidden = enabled; $('wd-gate').hidden = !gated; $('wd-form').hidden = !enabled || gated;
@@ -3672,6 +3713,7 @@ function wdRefresh(first) {
   const arr = Array.isArray(methods) ? methods : Object.values(methods);
   if (first || sel.options.length !== arr.length + 1) { const cur = sel.value; sel.innerHTML = '<option value="">' + t('select_method') + '</option>' + arr.map(m => '<option value="' + esc(m) + '">' + esc(m) + '</option>').join(''); sel.value = cur; }
   wdFeePreview(); drawWdHist();
+  { const lb = $('wd-limit'); if (lb) { const U = wdUsage(), L = U.L; lb.hidden = !enabled || !(L.amtOn || L.cntOn); if (!lb.hidden) lb.innerHTML = '<div class="card-t"><i class="fas fa-gauge-high" style="color:var(--accent)"></i> ' + t('wl_title') + '</div>' + (L.amtOn ? '<div class="kv"><span>' + t('wl_amt') + '</span><b>' + fmt(U.amtLeft) + ' / ' + fmt(L.max) + ' ' + sym() + '</b></div>' : '') + (L.cntOn ? '<div class="kv"><span>' + t('wl_cnt') + '</span><b>' + U.cntLeft + ' / ' + L.maxC + '</b></div>' : ''); } }
   void pct;
 }
 ACT.wdQuick = d => { const mx = num(S.cfg.maxWithdraw); let v = flr(num(S.user.balance) * num(d.id) / 100, 2); if (mx > 0 && v > mx) v = mx; $('wd-amount').value = v > 0 ? v : ''; wdFeePreview(); };
@@ -3692,6 +3734,7 @@ function drawWdHist() {
 }
 ACT.wdf = d => { WDF = d.id; drawWdHist(); };
 ACT.wdReview = () => {
+  if (!svcOn('withdraw')) return toast(svcMsg('withdraw'));
   const c = S.cfg, method = $('wd-method').value, account = $('wd-account').value.trim(), amount = Number($('wd-amount').value);
   const minWd = num(c.minWithdraw || 10), maxWd = num(c.maxWithdraw), refs = num(S.user.referrals), need = num(c.withdrawRefRequired || 5);
   if (refs < need) return toast(t('wd_need_refs_sub', need));
@@ -3699,6 +3742,7 @@ ACT.wdReview = () => {
   if (amount < minWd) return toast(t('min_wd') + ': ' + minWd);
   if (maxWd > 0 && amount > maxWd) return toast(t('max_wd') + ': ' + maxWd);
   if (amount > num(S.user.balance)) return toast(t('err_bal'));
+  { const lu = wdUsage(); if (lu.L.cntOn && lu.cntLeft <= 0) return toast(t('wl_cnt_hit')); if (lu.L.amtOn && amount > lu.amtLeft + 1e-9) return toast(t('wl_amt_hit', fmt(lu.amtLeft) + ' ' + sym())); }
   const k = calcCharge(amount), s = sym();
   openSheet('<h3><i class="fas fa-paper-plane" style="color:var(--accent)"></i>' + t('wd_details') + '</h3><div class="qbox">' + kv(t('method'), esc(method)) + kv(t('account'), esc(account)) + kv(t('requested'), fmt(amount) + ' ' + s) + kv(t('charge') + ' (' + k.pct + '%)', '- ' + fmt(k.charge) + ' ' + s, 'neg') + kv(t('you_receive'), fmt(Math.max(0, k.receive)) + ' ' + s, 'pos') + kv(t('deducted_now'), '- ' + fmt(amount) + ' ' + s, 'neg') + '</div>' +
     '<div class="note warn"><i class="fas fa-triangle-exclamation"></i><span>' + t('wd_warn') + '</span></div><div class="btns"><button class="btn ghost" data-act="closeSheet"><i class="fas fa-arrow-left"></i> ' + t('edit') + '</button><button class="btn" data-act="wdConfirm"><i class="fas fa-check"></i> ' + t('confirm') + '</button></div>');
@@ -3708,16 +3752,21 @@ ACT.wdConfirm = async () => {
   if (_wdBusy) return;
   const c = S.cfg, method = $('wd-method').value, account = $('wd-account').value.trim(), amount = Number($('wd-amount').value);
   if (!method || !account || !(amount > 0)) return;
+  if (!svcOn('withdraw')) return toast(svcMsg('withdraw'));
   _wdBusy = true; closeSheet();
   const { pct, charge, receive } = calcCharge(amount), finalAmount = receive < 0 ? 0 : receive;
-  let deducted = false;
+  let deducted = false, rsv = null;
   try {
-    busy(true, t('wd_verifying'), 20); await sleep(400);
+    busy(true, t('wd_verifying'), 20);
+    rsv = await wdReserve(amount);                                       /* daily limits: atomic request-count reservation */
+    if (!rsv.ok) { busy(false); toast(rsv.why === 'cnt' ? t('wl_cnt_hit') : t('wl_amt_hit', fmt(rsv.left) + ' ' + sym())); return; }
+    await sleep(400);
     const ok = await adjUser('balance', -amount);                      /* atomic: fails if balance is insufficient */
-    if (!ok) { busy(false); toast(t('err_bal')); return; }
+    if (!ok) { busy(false); await wdRelease(rsv); toast(t('err_bal')); return; }
     deducted = true; busy(true, t('wd_processing'), 55);
     const wdId = 'WD' + Date.now();
     const d = { wdId, userId: uid, userName: S.user.name || tgUser.first_name || 'User', method, account, amount, chargePct: pct, chargeAmount: charge, finalAmount, status: 'pending', timestamp: Date.now() };
+    if (rsv && rsv.cnt) { d.limitDay = rsv.day; d.limitCounted = true; }   /* lets the admin release the slot if the request is rejected */
     await db.ref('withdrawals/' + wdId).set(d);
     await db.ref('users/' + uid + '/withdrawHistory/' + wdId).set(d);
     await adjUser('totalWithdrawn', amount);
@@ -3729,6 +3778,7 @@ ACT.wdConfirm = async () => {
     notifyAdmin('🔔 <b>New withdrawal request</b>\n👤 ' + esc(S.user.name || tgUser.first_name) + '\n🆔 <code>' + uid + '</code>\n💳 ' + esc(method) + '\n🏦 <code>' + esc(account) + '</code>\n💰 ' + amount + ' ' + s + '\n➖ ' + pct + '% = ' + charge + ' ' + s + '\n🎯 ' + finalAmount + ' ' + s);
   } catch (e) {
     console.error(e); busy(false);
+    await wdRelease(rsv);
     if (deducted) await adjUser('balance', amount);                    /* roll back the deduction if records could not be written */
     toast(t('wd_fail'));
   } finally { _wdBusy = false; busy(false); }
@@ -3843,6 +3893,16 @@ ACT.watchAd = async d => {
 };
 
 /* ---------- Admin tasks (webTasks) ---------- */
+/* reward currency of an official task: 'token' → Token Balance, anything else (incl. legacy tasks without the field) → Main Balance */
+const twCur = x => String((x && (x.rewardCurrency || x.currency)) || 'main').toLowerCase() === 'token' ? 'token' : 'main';
+const twSym = x => twCur(x) === 'token' ? tsym() : sym();
+async function earnTask(w, k) {
+  if (twCur(w) !== 'token') return earn(num(w.reward), 'task', k);
+  const amt = rnd(num(w.reward)); if (!(amt > 0)) return false;
+  if (!(await adjUser('tokenBalance', amt))) return false;
+  await logLedger({ cat: 'earning', source: 'task', amount: amt, unit: 'token', ref: k });
+  return true;
+}
 function taskLive(x) { return !!x && x.visible !== false && !x.archived && !(num(x.expiresAt) && num(x.expiresAt) < Date.now()) && x.status !== 'disabled'; }
 const _tb = {};
 function renderAdminTasks() {
@@ -3851,7 +3911,7 @@ function renderAdminTasks() {
   if (!keys.length) { el.innerHTML = emptyHtml('fa-list-check', t('no_admin_tasks')); return; }
   el.innerHTML = keys.map(k => {
     const x = tasks[k], done = !!(S.user.taskHistory && S.user.taskHistory[k]);
-    return '<div class="task-item ' + (done ? 'done' : '') + '" ' + (done ? '' : 'data-act="doAdminTask" data-id="' + esc(k) + '"') + '><img class="task-ic" src="' + esc(x.icon || AVATAR) + '" onerror="this.src=AVATAR"><div class="rm"><div class="rt1">' + esc(x.name || 'Task') + '</div><div class="rt2" style="color:var(--pos);font-weight:800">+' + num(x.reward) + ' ' + sym() + '</div></div><div class="task-go">' + (done ? '✅ ' + t('done') : t('do_task')) + '</div></div>';
+    return '<div class="task-item ' + (done ? 'done' : '') + '" ' + (done ? '' : 'data-act="doAdminTask" data-id="' + esc(k) + '"') + '><img class="task-ic" src="' + esc(x.icon || AVATAR) + '" onerror="this.src=AVATAR"><div class="rm"><div class="rt1">' + esc(x.name || 'Task') + '</div><div class="rt2" style="color:var(--pos);font-weight:800">+' + num(x.reward) + ' ' + twSym(x) + '</div></div><div class="task-go">' + (done ? '✅ ' + t('done') : t('do_task')) + '</div></div>';
   }).join('');
 }
 ACT.doAdminTask = async d => {
@@ -3866,7 +3926,7 @@ ACT.doAdminTask = async d => {
     const r = await db.ref('users/' + uid + '/taskHistory/' + k).transaction(c => c ? undefined : Date.now());
     if (!r.committed) return;
     if (num(x.completionLimit) > 0) { const cc = await db.ref('config/webTasks/' + k + '/completedCount').transaction(c => num(c) >= num(x.completionLimit) ? undefined : num(c) + 1); if (!cc.committed) { await db.ref('users/' + uid + '/taskHistory/' + k).remove(); return toast(t('task_full')); } }
-    if (await earn(num(x.reward), 'task', k)) { toast('+' + num(x.reward) + ' ' + sym() + ' ' + t('task_done')); NT.send(uid, 'task_done', 'taskdone_' + k, { id: k, title: x.title || x.name || '', type: 'Web' }); NT.send(uid, 'task_reward', 'taskrw_' + k, { id: k, title: x.title || x.name || '', reward: num(x.reward) }); }
+    if (await earnTask(x, k)) { toast('+' + num(x.reward) + ' ' + twSym(x) + ' ' + t('task_done')); NT.send(uid, 'task_done', 'taskdone_' + k, { id: k, title: x.title || x.name || '', type: 'Web' }); NT.send(uid, 'task_reward', 'taskrw_' + k, { id: k, title: x.title || x.name || '', reward: num(x.reward), unit: twCur(x), tsym: tsym() }); }
     else { await db.ref('users/' + uid + '/taskHistory/' + k).remove(); if (num(x.completionLimit) > 0) db.ref('config/webTasks/' + k + '/completedCount').transaction(c => Math.max(0, num(c) - 1)); }
   } finally { delete _tb[k]; }
 };
@@ -3886,25 +3946,26 @@ function renderActiveTasks() {
   if (!list.length) { el.innerHTML = emptyHtml('fa-bolt', t('no_active_tasks')); return; }
   const icons = { 'Join Channel': 'fa-telegram', 'Visit Link': 'fa-arrow-up-right-from-square', 'Subscribe': 'fa-bell', 'Follow': 'fa-user-plus', 'Like': 'fa-heart', 'Comment': 'fa-comment' };
   el.innerHTML = list.map(x => {
-    const done = num(x.participantsCompleted), lim = num(x.participantLimit), full = done >= lim;
+    const done = num(x.participantsCompleted), lim = num(x.participantLimit), full = !x.unlimited && done >= lim, limT = x.unlimited ? '∞' : lim;
     const mine = String(x.creatorId) === uid, had = !!(x.participants && x.participants[uid]);
     let b;
-    if (mine) b = '<div class="kv" style="margin-top:6px"><span><i class="fas fa-crown" style="color:var(--gold)"></i> ' + t('your_task') + '</span><b>' + done + '/' + lim + '</b></div>';
+    if (mine) b = '<div class="kv" style="margin-top:6px"><span><i class="fas fa-crown" style="color:var(--gold)"></i> ' + t('your_task') + '</span><b>' + done + '/' + limT + '</b></div>';
     else if (had) b = '<button class="btn" disabled style="background:var(--pos-soft);color:var(--pos);box-shadow:none"><i class="fas fa-check"></i> ' + t('completed') + '</button>';
     else if (full) b = '<button class="btn ghost" disabled><i class="fas fa-lock"></i> ' + t('slots_full') + '</button>';
     else b = '<button class="btn" data-act="doActiveTask" data-id="' + esc(x.taskId) + '"><i class="fas fa-play"></i> ' + t('do_task') + ' (+' + num(x.reward) + ' ' + sym() + ')</button>';
     return '<div class="atask"><div class="row" style="padding:0;border:none;cursor:default"><div class="ico"><i class="fas ' + (icons[x.type] || 'fa-list-check') + '"></i></div><div class="rm"><div class="rt1">' + esc(x.type || 'Task') + '</div><div class="lnk">' + esc(x.link || '—') + '</div></div>' + pill(full ? 'closed' : 'open') + '</div>' +
-      '<div class="stats"><div>' + t('reward') + '<b>' + num(x.reward) + ' ' + sym() + '</b></div><div>' + t('progress') + '<b>' + done + '/' + lim + '</b></div><div>' + t('by') + '<b>' + esc(String(x.creatorName || 'User').substring(0, 10)) + '</b></div></div>' + b + '</div>';
+      '<div class="stats"><div>' + t('reward') + '<b>' + num(x.reward) + ' ' + sym() + '</b></div><div>' + t('progress') + '<b>' + done + '/' + limT + '</b></div><div>' + t('by') + '<b>' + esc(String(x.creatorName || 'User').substring(0, 10)) + '</b></div></div>' + b + '</div>';
   }).join('');
 }
 INP.taskCost = () => {
   const r = num($('ct-reward').value), l = num($('ct-limit').value), box = $('taskCost');
   if (!r || !l) { box.hidden = true; return; }
   box.hidden = false;
-  const fp = Math.max(0, num((S.cfg.taskSettings || S.cfg.taskBalanceSettings || {}).feePct)), fee = rnd(r * l * fp / 100, 2);
+  const fp = Math.max(0, num((S.cfg.taskSettings || S.cfg.taskBalanceSettings || {}).feePct)), fee = rnd(r * l * fp / 100);
   box.innerHTML = kv(t('task_reward'), r + ' ' + sym()) + kv(t('task_limit'), l) + (fp > 0 ? kv(L2('Platform fee', 'প্ল্যাটফর্ম ফি') + ' (' + fp + '%)', fmt(fee) + ' ' + sym()) : '') + kv(t('total_cost'), '<span class="neg">' + fmt(r * l + fee) + ' ' + sym() + '</span>') + kv(t('task_bal'), fmt(S.user.taskBalance) + ' ' + sym());
 };
 ACT.createTask = async () => {
+  if (!svcOn('createTask')) return toast(svcMsg('createTask'));
   const link = $('ct-link').value.trim(), type = $('ct-type').value, reward = Number($('ct-reward').value), limit = Number($('ct-limit').value);
   const ts = S.cfg.taskSettings || S.cfg.taskBalanceSettings || {}, minR = num(ts.minReward || 1), maxP = num(ts.maxParticipants || 1000), tbal = num(S.user.taskBalance);
   if (!link || !safeUrl(link)) return toast(t('task_need_link'));
@@ -3912,7 +3973,7 @@ ACT.createTask = async () => {
   if (!reward || reward < minR) return toast(t('min') + ' ' + t('task_reward') + ': ' + minR + ' ' + sym());
   if (!limit || limit < 1 || Math.floor(limit) !== limit) return toast(t('task_need_limit'));
   if (limit > maxP) return toast(t('max') + ' ' + t('task_limit') + ': ' + maxP);
-  const total = +(reward * limit).toFixed(2);
+  const total = rnd(reward * limit, 6);
   /* admin-controlled rules (config/taskSettings) */
   const maxR = num(ts.maxReward), minP = Math.max(1, num(ts.minParticipants || 1)), fp = Math.max(0, Math.min(90, num(ts.feePct))), perDay = Math.floor(num(ts.dailyCreateLimit));
   if (maxR > 0 && reward > maxR) return toast(t('max') + ' ' + t('task_reward') + ': ' + maxR + ' ' + sym());
@@ -3920,8 +3981,8 @@ ACT.createTask = async () => {
   const doms = String(ts.allowedDomains || '').split(',').map(x => x.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '')).filter(Boolean);
   if (doms.length) { let host = ''; try { host = new URL(link).hostname.toLowerCase(); } catch (e) {} if (!doms.some(d => host === d || host.endsWith('.' + d))) return toast(L2('Allowed links: ', 'অনুমোদিত লিংক: ') + doms.join(', ')); }
   if (perDay > 0) { const d0 = new Date(); d0.setHours(0, 0, 0, 0); const n0 = Object.values(S.user.createdTasks || {}).filter(x => x && num(x.timestamp) >= d0.getTime()).length; if (n0 >= perDay) return toast(L2('Daily task creation limit reached: ', 'দৈনিক টাস্ক তৈরির সীমা শেষ: ') + perDay); }
-  const fee = rnd(total * fp / 100, 2), charge = rnd(total + fee, 2), needOk = ts.requireApproval === true;
-  if (charge > tbal) return toast(t('task_bal_low', charge, sym(), tbal.toFixed(2)));
+  const fee = rnd(total * fp / 100), charge = rnd(total + fee), needOk = ts.requireApproval === true;
+  if (charge > tbal) return toast(t('task_bal_low', charge, sym(), fmt(tbal)));
   const btn = $('createTaskBtn'); btn.disabled = true;
   let paid = false;
   try {
@@ -3941,12 +4002,13 @@ ACT.createTask = async () => {
 };
 ACT.doActiveTask = async d => {
   const id = d.id; if (_tb[id]) return;
+  if (!svcOn('createTask')) return toast(svcMsg('createTask'));
   const snap = await db.ref('activeTasks/' + id).once('value'); if (!snap.exists()) return toast(t('not_found'));
   const x = snap.val();
   if (x.status !== 'active') return toast(t('task_inactive'));
   if (String(x.creatorId) === uid) return toast(t('task_own'));
   if (x.participants && x.participants[uid]) return toast(t('task_already'));
-  if (num(x.participantsCompleted) >= num(x.participantLimit)) return toast(t('slots_full'));
+  if (!x.unlimited && num(x.participantsCompleted) >= num(x.participantLimit)) return toast(t('slots_full'));
   _tb[id] = true;
   try {
     openLink(x.link); await sleep(4000);
@@ -3954,9 +4016,9 @@ ACT.doActiveTask = async d => {
       if (!c) return c;
       if (c.status !== 'active' || String(c.creatorId) === uid) return;
       const done = num(c.participantsCompleted), lim = num(c.participantLimit);
-      if (done >= lim || (c.participants && c.participants[uid])) return;
+      if ((!c.unlimited && done >= lim) || (c.participants && c.participants[uid])) return;
       c.participants = c.participants || {}; c.participants[uid] = { timestamp: Date.now(), name: tgUser.first_name || 'User' };
-      c.participantsCompleted = done + 1; if (done + 1 >= lim) c.status = 'completed';
+      c.participantsCompleted = done + 1; if (!c.unlimited && done + 1 >= lim) c.status = 'completed';
       return c;
     });
     if (!r.committed || !r.snapshot.exists()) return toast(t('slots_full'));
@@ -4194,23 +4256,50 @@ async function checkChannelJoin() {
   renderChannelList(); $('channelJoinOverlay').classList.add('show');
 }
 let channelClicks = {};
+/* Required channel links: accepts @username, username, https://t.me/name, t.me/+invite, t.me/joinchat/…, tg://resolve?domain=…
+   → { url: link to open, chat: id/@username usable with getChatMember ('' when it cannot be verified through the API) } */
+function chInfo(ch) {
+  let uname = '', link = '', chat = '';
+  [ch && ch.link, ch && ch.url, ch && ch.username].forEach(v => {
+    let x = String(v == null ? '' : v).trim(); if (!x) return;
+    x = x.replace(/^tg:\/\/resolve\?domain=/i, 'https://t.me/').replace(/^tg:\/\/join\?invite=/i, 'https://t.me/+');
+    if (/^-100\d{5,}$/.test(x)) { if (!chat) chat = x; return; }
+    const m = x.match(/^(?:https?:\/\/)?(?:www\.)?(?:t|telegram)\.me\/(.+)$/i), path = (m ? m[1] : x.replace(/^@/, '')).split(/[?#]/)[0].replace(/\/+$/, '');
+    if (!path) return;
+    if (/^\+/.test(path) || /^joinchat\//i.test(path) || /^c\/\d+/.test(path)) { if (!link) link = 'https://t.me/' + path; return; }
+    const first = path.split('/')[0];
+    if (/^[A-Za-z][A-Za-z0-9_]{3,31}$/.test(first)) { if (!uname) uname = first; if (m && !link) link = 'https://t.me/' + first; }
+  });
+  return { url: link || (uname ? 'https://t.me/' + uname : ''), chat: chat || (uname ? '@' + uname : '') };
+}
+const chList = () => (S.cfg.requiredChannels || []).filter(c => c && c.username);
+function openChannelUrl(url) {
+  try { if (typeof tg !== 'undefined' && tg && tg.openTelegramLink && /^https?:\/\/(www\.)?(t|telegram)\.me\//i.test(url)) { tg.openTelegramLink(url); return; } } catch (e) {}
+  const w = window.open(url, '_blank', 'noopener'); if (!w) { try { location.href = url; } catch (e) {} }
+}
 function renderChannelList() {
-  const channels = (S.cfg.requiredChannels || []).filter(c => c && c.username), el = $('channelList');
+  const channels = chList(), el = $('channelList');
   el.innerHTML = channels.map((ch, i) => {
-    const un = String(ch.username).replace('@', '');
-    return '<a class="channel-item" href="https://t.me/' + esc(un) + '" target="_blank" data-act="chClick" data-i="' + i + '"><div class="channel-num">' + (i + 1) + '</div><div><div class="channel-name">' + esc(ch.name || '@' + un) + '</div><div class="channel-promo">⭐ ' + t('cj_join') + '</div></div><i class="fas fa-arrow-right" style="opacity:.4;font-size:.75rem;margin-left:auto"></i></a>';
+    const inf = chInfo(ch), un = String(ch.username).replace('@', '');
+    return '<a class="channel-item" href="' + esc(inf.url || ('https://t.me/' + un)) + '" target="_blank" rel="noopener" data-act="chClick" data-i="' + i + '"><div class="channel-num">' + (i + 1) + '</div><div><div class="channel-name">' + esc(ch.name || '@' + un) + '</div><div class="channel-promo">⭐ ' + t('cj_join') + '</div></div><i class="fas fa-arrow-right" style="opacity:.4;font-size:.75rem;margin-left:auto"></i></a>';
   }).join('');
 }
-ACT.chClick = d => { channelClicks[d.i] = true; };
+/* the global click handler calls preventDefault() on every [data-act] element, which used to swallow the link — open it explicitly */
+ACT.chClick = d => {
+  channelClicks[d.i] = true;
+  const ch = chList()[+d.i], inf = ch ? chInfo(ch) : null;
+  if (!inf || !inf.url) return toast(t('no_link'));
+  openChannelUrl(inf.url);
+};
 ACT.verifyChannels = async () => {
   const channels = (S.cfg.requiredChannels || []).filter(c => c && c.username), token = S.cfg.botVerifyToken || '', btn = $('verifyBtn');
   if (!channels.length) { showApp(); return; }
   btn.disabled = true; btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> ' + t('verifying');
   let all = true;
   for (let i = 0; i < channels.length; i++) {
-    const un = channels[i].username.startsWith('@') ? channels[i].username : '@' + channels[i].username, item = document.querySelectorAll('.channel-item')[i];
+    const un = chInfo(channels[i]).chat, item = document.querySelectorAll('.channel-item')[i];
     try {
-      if (token) {
+      if (token && un) {
         const res = await fetch('https://api.telegram.org/bot' + token + '/getChatMember?chat_id=' + encodeURIComponent(un) + '&user_id=' + uid), data = await res.json();
         const stt = data.ok && data.result && data.result.status, isIn = ['member', 'administrator', 'creator'].includes(stt);
         if (item) { item.classList.toggle('joined', isIn); item.querySelector('.channel-num').innerHTML = isIn ? '<i class="fas fa-check" style="color:var(--pos);font-size:.7rem"></i>' : (i + 1); }
@@ -4489,7 +4578,7 @@ SUBS.tokendetail = {
       kv(L2('24H high', '২৪ঘ সর্বোচ্চ'), fmt(h24.hi, dp) + ' ' + sym(), 'pos') + kv(L2('24H low', '২৪ঘ সর্বনিম্ন'), fmt(h24.lo, dp) + ' ' + sym(), 'neg') +
             kv(L2('Total supply', 'মোট সাপ্লাই'), num(c.totalSupply) > 0 ? fmt(c.totalSupply, 0) + ' ' + esc(tsym()) : '—') + kv(L2('Circulating supply', 'সার্কুলেটিং সাপ্লাই'), num(c.circulatingSupply) > 0 ? fmt(c.circulatingSupply, 0) + ' ' + esc(tsym()) : '—') +
       kv(L2('Market cap (simulated)', 'মার্কেট ক্যাপ (সিমুলেটেড)'), num(c.circulatingSupply) > 0 && p > 0 ? fmt(c.circulatingSupply * p, 0) + ' ' + sym() : '—') + (P.auto ? kv(L2('Candle interval', 'ক্যান্ডেল ইন্টারভাল'), P.iv + 's') : '') + '</div>';
-    h += '<div class="card"><div class="card-t"><i class="fas fa-gem"></i> ' + t('your_holdings') + '</div>' + kv(t('token_bal'), skv(fmt(u.tokenBalance, 4) + ' ' + esc(tsym()))) + kv(t('est_value'), '<span class="pos js-mk-val">' + fmt(tokenValue()) + ' ' + sym() + '</span>') + '</div>';
+    h += '<div class="card"><div class="card-t"><i class="fas fa-gem"></i> ' + t('your_holdings') + '</div>' + kv(t('token_bal'), skv(fmt(u.tokenBalance) + ' ' + esc(tsym()))) + kv(t('est_value'), '<span class="pos js-mk-val">' + fmt(tokenValue()) + ' ' + sym() + '</span>') + '</div>';
     const ops = [['buy', 'fa-cart-plus', t('tk_buy')], ['sell', 'fa-hand-holding-dollar', t('tk_sell')]];
     h += '<div class="pad grid2">' + ops.map(o => '<button class="btn' + (o[0] === 'sell' ? ' ghost' : '') + '" ' + (opState(o[0]) === 'on' ? '' : 'disabled ') + 'data-act="openOp" data-id="' + o[0] + '"><i class="fas ' + o[1] + '"></i> ' + o[2] + '</button>').join('') + '</div>' +
       '<div class="pad grid2" style="margin-top:8px"><button class="btn ghost" data-act="openSub" data-id="tokenwd"><i class="fas fa-arrow-up-from-bracket"></i> ' + L2('Withdraw', 'উত্তোলন') + '</button><button class="btn ghost" data-act="openOp" data-id="swap"><i class="fas fa-right-left"></i> ' + t('tk_swap') + '</button></div>';
@@ -4498,7 +4587,7 @@ SUBS.tokendetail = {
       cs.map(c2 => '<div class="kv" style="font-size:.7rem"><span style="flex:1.2">' + new Date(c2.t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + '</span>' + [c2.o, c2.h, c2.l, c2.c].map((v, i) => '<b style="flex:1;text-align:right;font-weight:700' + (i === 3 ? ';color:var(' + (c2.c >= c2.o ? '--pos' : '--neg') + ')' : '') + '">' + fmt(v, dp) + '</b>').join('') + '</div>').join('') + '</div>';
     const wd = c.withdraw || {};
     h += '<div class="card"><div class="card-t"><i class="fas fa-circle-info"></i> ' + L2('Token deposit & withdrawal', 'টোকেন ডিপোজিট ও উত্তোলন') + '</div>' + kv(L2('Withdrawal', 'উত্তোলন'), wd.enabled === false || !Object.keys(wd).length ? '<span class="neg">' + L2('Unavailable', 'বন্ধ') + '</span>' : '<span class="pos">' + L2('Available', 'চালু') + '</span>') +
-      (num(wd.min) > 0 ? kv(L2('Min withdrawal', 'ন্যূনতম'), fmt(wd.min, 4) + ' ' + esc(tsym())) : '') + (num(wd.max) > 0 ? kv(L2('Max withdrawal', 'সর্বোচ্চ'), fmt(wd.max, 4) + ' ' + esc(tsym())) : '') + kv(L2('Withdrawal fee', 'উত্তোলন ফি'), num(wd.feePct) + '%') +
+      (num(wd.min) > 0 ? kv(L2('Min withdrawal', 'ন্যূনতম'), fmt(wd.min) + ' ' + esc(tsym())) : '') + (num(wd.max) > 0 ? kv(L2('Max withdrawal', 'সর্বোচ্চ'), fmt(wd.max) + ' ' + esc(tsym())) : '') + kv(L2('Withdrawal fee', 'উত্তোলন ফি'), num(wd.feePct) + '%') +
       '<div class="tiny" style="margin-top:8px">' + L2('Tokens are obtained by buying with Main Balance or by transfers. ', 'মেইন ব্যালেন্স দিয়ে কিনে অথবা ট্রান্সফারের মাধ্যমে টোকেন পাওয়া যায়। ') + (c.depositEnabled === false ? L2('Token deposit is currently unavailable.', 'টোকেন ডিপোজিট এখন বন্ধ।') : esc(c.depositInfo || '')) + '</div></div>';
     const list = S.tokHist.map(nTok).sort((a, b) => b.ts - a.ts).slice(0, 6);
     h += '<div class="sec"><span>' + t('tk_activity') + '</span><a data-act="openSub" data-id="history" data-p="buy" style="cursor:pointer">' + t('view_all') + '</a></div><div class="card flat">' + (list.length ? list.map(txRow).join('') : emptyHtml('fa-inbox', t('no_tx'))) + '</div>';
@@ -4513,8 +4602,8 @@ W.twd = W.twd || {};
 const twdCfg = () => { const c = TKC(); return (c && c.withdraw && typeof c.withdraw === 'object') ? c.withdraw : {}; };
 function twdState() { const c = TKC(); if (!c) return 'none'; if (c.enabled === false) return 'off'; const w = twdCfg(); if (!Object.keys(w).length) return 'none'; if (w.enabled === false) return 'off'; return 'on'; }
 function twdQuote(a) {
-  const w = twdCfg(), on = w.feeEnabled !== false, pct = on ? Math.max(0, Math.min(100, num(w.feePct))) : 0, pr = tprice(), gasCur = on ? Math.max(0, num(w.gasFee)) : 0, amt = rnd(a, 4), gas = pr > 0 ? rnd(gasCur / pr, 4) : 0, fee = rnd(amt * pct / 100 + gas, 4), net = rnd(amt - fee, 4);
-  return { amt, pct, fee, gas, gasCur, net, price: pr, cash: rnd(net * pr, 4) };
+  const w = twdCfg(), on = w.feeEnabled !== false, pct = on ? Math.max(0, Math.min(100, num(w.feePct))) : 0, pr = tprice(), gasCur = on ? Math.max(0, num(w.gasFee)) : 0, amt = rnd(a), gas = pr > 0 ? rnd(gasCur / pr) : 0, fee = rnd(amt * pct / 100 + gas), net = rnd(amt - fee);
+  return { amt, pct, fee, gas, gasCur, net, price: pr, cash: rnd(net * pr) };
 }
 let TWDF = 'all';
 SUBS.tokenwd = {
@@ -4526,8 +4615,8 @@ SUBS.tokenwd = {
     else {
       const methods = Array.isArray(w.methods) ? w.methods : String(w.methods || '').split(',').map(s => s.trim()).filter(Boolean);
       h += (w.note ? '<div class="note warn" style="margin:4px 16px 14px"><i class="fas fa-bullhorn"></i><span>' + esc(w.note) + '</span></div>' : '') +
-        '<div class="card"><div class="card-t"><i class="fas fa-arrow-up-from-bracket"></i> ' + L2('Withdraw tokens', 'টোকেন উত্তোলন করুন') + '</div>' + kv(t('available'), skv(fmt(u.tokenBalance, 4) + ' ' + tk)) +
-        kv(L2('Minimum', 'ন্যূনতম'), num(w.min) > 0 ? fmt(w.min, 4) + ' ' + tk : '—') + kv(L2('Maximum', 'সর্বোচ্চ'), num(w.max) > 0 ? fmt(w.max, 4) + ' ' + tk : '—') + kv(L2('Fee', 'ফি'), (w.feeEnabled === false ? 0 : num(w.feePct)) + '%' + (w.feeEnabled !== false && num(w.gasFee) > 0 ? ' + ' + fmt(w.gasFee, 4) + ' ' + sym() + ' ' + L2('gas', 'গ্যাস') : '')) +
+        '<div class="card"><div class="card-t"><i class="fas fa-arrow-up-from-bracket"></i> ' + L2('Withdraw tokens', 'টোকেন উত্তোলন করুন') + '</div>' + kv(t('available'), skv(fmt(u.tokenBalance) + ' ' + tk)) +
+        kv(L2('Minimum', 'ন্যূনতম'), num(w.min) > 0 ? fmt(w.min) + ' ' + tk : '—') + kv(L2('Maximum', 'সর্বোচ্চ'), num(w.max) > 0 ? fmt(w.max) + ' ' + tk : '—') + kv(L2('Fee', 'ফি'), (w.feeEnabled === false ? 0 : num(w.feePct)) + '%' + (w.feeEnabled !== false && num(w.gasFee) > 0 ? ' + ' + fmt(w.gasFee) + ' ' + sym() + ' ' + L2('gas', 'গ্যাস') : '')) +
         (methods.length ? '<div class="field"><select class="inp" id="twd-method"><option value="">' + L2('Select network / method', 'নেটওয়ার্ক / মেথড বাছাই করুন') + '</option>' + methods.map(m => '<option value="' + esc(m) + '">' + esc(m) + '</option>').join('') + '</select></div>' : '') +
         '<div class="field"><input class="inp" id="twd-addr" placeholder="' + esc(L2('Wallet address / account', 'ওয়ালেট অ্যাড্রেস / অ্যাকাউন্ট')) + '"></div><div class="field"><input class="inp" id="twd-amt" type="number" inputmode="decimal" data-in="twdAmt" placeholder="' + esc(L2('Amount', 'পরিমাণ')) + '"></div>' +
         '<div class="qbox" id="twd-prev" hidden></div><button class="btn" data-act="twdReview"><i class="fas fa-eye"></i> ' + t('review_withdraw') + '</button></div>';
@@ -4535,7 +4624,7 @@ SUBS.tokenwd = {
     const items = Object.entries(u.tokenWithdrawHistory || {}).filter(e => e[1]).map(e => ({ id: e[0], ...e[1] })).sort((a, b) => num(b.timestamp) - num(a.timestamp));
     const f = x => TWDF === 'all' || (TWDF === 'pending' ? stBucket(x.status) === 'pending' : TWDF === 'approved' ? stBucket(x.status) === 'ok' : stBucket(x.status) === 'bad');
     h += '<div class="sec"><span>' + L2('Withdrawal history', 'উত্তোলনের ইতিহাস') + '</span></div><div class="chips">' + ['all', 'pending', 'approved', 'rejected'].map(k => '<button class="chip ' + (TWDF === k ? 'on' : '') + '" data-act="twdf" data-id="' + k + '">' + t('stf2_' + k) + '</button>').join('') + '</div><div class="card flat">' +
-      (items.filter(f).length ? items.filter(f).slice(0, 50).map(x => '<div class="row" data-act="twdOpen" data-id="' + esc(x.id) + '"><div class="ico neg"><i class="fas fa-arrow-up-from-bracket"></i></div><div class="rm"><div class="rt1">' + L2('Token withdrawal', 'টোকেন উত্তোলন') + (x.method ? ' · ' + esc(x.method) : '') + '</div><div class="rt2">' + fdt(x.timestamp) + '</div></div><div class="rr"><div class="rv neg">-' + fmt(x.amount, 4) + ' ' + tk + '</div>' + pill(x.status) + '</div></div>').join('') : emptyHtml('fa-inbox', t('no_history'))) + '</div>';
+      (items.filter(f).length ? items.filter(f).slice(0, 50).map(x => '<div class="row" data-act="twdOpen" data-id="' + esc(x.id) + '"><div class="ico neg"><i class="fas fa-arrow-up-from-bracket"></i></div><div class="rm"><div class="rt1">' + L2('Token withdrawal', 'টোকেন উত্তোলন') + (x.method ? ' · ' + esc(x.method) : '') + '</div><div class="rt2">' + fdt(x.timestamp) + '</div></div><div class="rr"><div class="rv neg">-' + fmt(x.amount) + ' ' + tk + '</div>' + pill(x.status) + '</div></div>').join('') : emptyHtml('fa-inbox', t('no_history'))) + '</div>';
     return h;
   },
   after: () => { if ($('twd-amt')) twdPrev(); }
@@ -4545,23 +4634,23 @@ function twdPrev() {
   const a = Number(($('twd-amt') || {}).value), box = $('twd-prev'); if (!box) return;
   if (!(a > 0)) { box.hidden = true; return; }
   const q = twdQuote(a), tk = esc(tsym()); box.hidden = false;
-  box.innerHTML = kv(t('requested'), fmt(q.amt, 4) + ' ' + tk) + kv(t('charge') + ' (' + q.pct + '%' + (q.gas > 0 ? ' + ' + fmt(q.gasCur, 4) + ' ' + sym() + ' ' + L2('gas', 'গ্যাস') : '') + ')', '- ' + fmt(q.fee, 4) + ' ' + tk, 'neg') + kv(t('you_receive'), fmt(q.net, 4) + ' ' + tk, 'pos') + (q.price > 0 ? kv(L2('Approx. value', 'আনুমানিক মূল্য'), '≈ ' + fmt(q.cash) + ' ' + sym()) : '');
+  box.innerHTML = kv(t('requested'), fmt(q.amt) + ' ' + tk) + kv(t('charge') + ' (' + q.pct + '%' + (q.gas > 0 ? ' + ' + fmt(q.gasCur) + ' ' + sym() + ' ' + L2('gas', 'গ্যাস') : '') + ')', '- ' + fmt(q.fee) + ' ' + tk, 'neg') + kv(t('you_receive'), fmt(q.net) + ' ' + tk, 'pos') + (q.price > 0 ? kv(L2('Approx. value', 'আনুমানিক মূল্য'), '≈ ' + fmt(q.cash) + ' ' + sym()) : '');
 }
 INP.twdAmt = () => twdPrev();
 function twdValidate() {
   const w = twdCfg(), a = Number($('twd-amt').value), addr = $('twd-addr').value.trim(), mEl = $('twd-method'), method = mEl ? mEl.value : '';
   if (twdState() !== 'on') { toast(L2('Token withdrawal is unavailable', 'টোকেন উত্তোলন বন্ধ')); return null; }
   if (!addr || !(a > 0) || (mEl && !method)) { toast(t('fill_all')); return null; }
-  if (Math.abs(rnd(a, 4) - a) > 1e-9) { toast(t('err_dec', 4)); return null; }
-  if (num(w.min) > 0 && a < num(w.min)) { toast(t('err_min', fmt(w.min, 4) + ' ' + tsym())); return null; }
-  if (num(w.max) > 0 && a > num(w.max)) { toast(t('err_max', fmt(w.max, 4) + ' ' + tsym())); return null; }
+  if (Math.abs(rnd(a) - a) > 1e-9) { toast(t('err_dec', 4)); return null; }
+  if (num(w.min) > 0 && a < num(w.min)) { toast(t('err_min', fmt(w.min) + ' ' + tsym())); return null; }
+  if (num(w.max) > 0 && a > num(w.max)) { toast(t('err_max', fmt(w.max) + ' ' + tsym())); return null; }
   if (a > num(S.user.tokenBalance) + 1e-9) { toast(t('err_bal')); return null; }
   if (!(twdQuote(a).net > 0)) { toast(t('err_small')); return null; }
   return { a, addr, method };
 }
 ACT.twdReview = () => {
   const v = twdValidate(); if (!v) return; const q = twdQuote(v.a), tk = esc(tsym());
-  openSheet('<h3><i class="fas fa-arrow-up-from-bracket" style="color:var(--accent)"></i>' + L2('Confirm token withdrawal', 'টোকেন উত্তোলন নিশ্চিত করুন') + '</h3><div class="qbox">' + (v.method ? kv(t('method'), esc(v.method)) : '') + kv(t('account'), esc(v.addr)) + kv(t('requested'), fmt(q.amt, 4) + ' ' + tk) + kv(t('charge') + ' (' + q.pct + '%' + (q.gas > 0 ? ' + ' + L2('gas', 'গ্যাস') : '') + ')', '- ' + fmt(q.fee, 4) + ' ' + tk, 'neg') + kv(t('you_receive'), fmt(q.net, 4) + ' ' + tk, 'pos') + '</div>' +
+  openSheet('<h3><i class="fas fa-arrow-up-from-bracket" style="color:var(--accent)"></i>' + L2('Confirm token withdrawal', 'টোকেন উত্তোলন নিশ্চিত করুন') + '</h3><div class="qbox">' + (v.method ? kv(t('method'), esc(v.method)) : '') + kv(t('account'), esc(v.addr)) + kv(t('requested'), fmt(q.amt) + ' ' + tk) + kv(t('charge') + ' (' + q.pct + '%' + (q.gas > 0 ? ' + ' + L2('gas', 'গ্যাস') : '') + ')', '- ' + fmt(q.fee) + ' ' + tk, 'neg') + kv(t('you_receive'), fmt(q.net) + ' ' + tk, 'pos') + '</div>' +
     '<div class="note warn"><i class="fas fa-triangle-exclamation"></i><span>' + L2('Tokens are deducted now. If the request is rejected they are returned automatically.', 'টোকেন এখনই কাটা হবে। রিকোয়েস্ট বাতিল হলে স্বয়ংক্রিয়ভাবে ফেরত আসবে।') + '</span></div>' +
     '<div class="btns"><button class="btn ghost" data-act="closeSheet"><i class="fas fa-arrow-left"></i> ' + t('edit') + '</button><button class="btn" data-act="twdConfirm"><i class="fas fa-check"></i> ' + t('confirm') + '</button></div>');
 };
@@ -4583,14 +4672,14 @@ ACT.twdConfirm = async () => {
 };
 ACT.twdOpen = d => {
   const x = (S.user.tokenWithdrawHistory || {})[d.id]; if (!x) return; const tk = esc(x.tokenSymbol || tsym());
-  openSheet('<h3><i class="fas fa-arrow-up-from-bracket" style="color:var(--accent)"></i>' + L2('Token withdrawal', 'টোকেন উত্তোলন') + '</h3><div class="qbox">' + kv(t('tx_id'), '<span class="mono">' + esc(x.id || d.id) + '</span>') + kv(t('status'), pill(x.status)) + (x.method ? kv(t('method'), esc(x.method)) : '') + kv(t('account'), esc(x.address || '')) + kv(t('requested'), fmt(x.amount, 4) + ' ' + tk) + kv(t('charge'), '- ' + fmt(x.fee, 4) + ' ' + tk, 'neg') + kv(t('you_receive'), fmt(x.net, 4) + ' ' + tk, 'pos') + kv(t('date'), fdt(x.timestamp)) + (x.adminNote ? kv(L2('Note', 'নোট'), esc(x.adminNote)) : '') + (x.payoutRef ? kv(L2('Payout ref', 'পেমেন্ট রেফ'), esc(x.payoutRef)) : '') + '</div><button class="btn ghost" data-act="closeSheet">' + t('close') + '</button>');
+  openSheet('<h3><i class="fas fa-arrow-up-from-bracket" style="color:var(--accent)"></i>' + L2('Token withdrawal', 'টোকেন উত্তোলন') + '</h3><div class="qbox">' + kv(t('tx_id'), '<span class="mono">' + esc(x.id || d.id) + '</span>') + kv(t('status'), pill(x.status)) + (x.method ? kv(t('method'), esc(x.method)) : '') + kv(t('account'), esc(x.address || '')) + kv(t('requested'), fmt(x.amount) + ' ' + tk) + kv(t('charge'), '- ' + fmt(x.fee) + ' ' + tk, 'neg') + kv(t('you_receive'), fmt(x.net) + ' ' + tk, 'pos') + kv(t('date'), fdt(x.timestamp)) + (x.adminNote ? kv(L2('Note', 'নোট'), esc(x.adminNote)) : '') + (x.payoutRef ? kv(L2('Payout ref', 'পেমেন্ট রেফ'), esc(x.payoutRef)) : '') + '</div><button class="btn ghost" data-act="closeSheet">' + t('close') + '</button>');
 };
 /* status watcher (mirrors admin decisions into the user's history + notifies once) */
 function twdWatch() {
   const u = S.user, h = u.tokenWithdrawHistory || {};
   Object.entries(h).forEach(([k, i]) => {
     if (!i) return; const pend = ['pending', 'processing', 'approved'].includes(i.status || 'pending');
-    if (pend && !W.twd[k]) { const ref = db.ref('tokenWithdrawals/' + k); const cb = ref.on('value', s => { if (!s.exists()) return; const g = s.val(), cur = ((S.user.tokenWithdrawHistory || {})[k] || {}).status; if (g.status && g.status !== cur) { const upd = { status: g.status }; if (g.adminNote) upd.adminNote = g.adminNote; if (g.payoutRef) upd.payoutRef = g.payoutRef; db.ref('users/' + uid + '/tokenWithdrawHistory/' + k).update(upd); NT.send(uid, NT.T['twd_' + g.status] ? 'twd_' + g.status : 'generic', 'twd_' + k + '_' + g.status, { id: k, amount: g.amount, net: g.net, fee: g.fee, method: g.method, address: g.address, tsym: g.tokenSymbol || tsym(), reason: g.adminNote, payRef: g.payoutRef, cat: 'token', title: 'Token withdrawal ' + g.status, body: fmt(g.amount, 4) + ' ' + tsym() }); toast(L2('Token withdrawal ' + g.status, 'টোকেন উত্তোলন: ' + stLabel(g.status))); } }); W.twd[k] = { ref, cb }; }
+    if (pend && !W.twd[k]) { const ref = db.ref('tokenWithdrawals/' + k); const cb = ref.on('value', s => { if (!s.exists()) return; const g = s.val(), cur = ((S.user.tokenWithdrawHistory || {})[k] || {}).status; if (g.status && g.status !== cur) { const upd = { status: g.status }; if (g.adminNote) upd.adminNote = g.adminNote; if (g.payoutRef) upd.payoutRef = g.payoutRef; db.ref('users/' + uid + '/tokenWithdrawHistory/' + k).update(upd); NT.send(uid, NT.T['twd_' + g.status] ? 'twd_' + g.status : 'generic', 'twd_' + k + '_' + g.status, { id: k, amount: g.amount, net: g.net, fee: g.fee, method: g.method, address: g.address, tsym: g.tokenSymbol || tsym(), reason: g.adminNote, payRef: g.payoutRef, cat: 'token', title: 'Token withdrawal ' + g.status, body: fmt(g.amount) + ' ' + tsym() }); toast(L2('Token withdrawal ' + g.status, 'টোকেন উত্তোলন: ' + stLabel(g.status))); } }); W.twd[k] = { ref, cb }; }
     else if (!pend && W.twd[k]) { W.twd[k].ref.off('value', W.twd[k].cb); delete W.twd[k]; }
   });
 }
@@ -4610,7 +4699,7 @@ function startEventListeners() {
 }
 const evList = () => Object.values(S.events).sort((a, b) => ({ live: 0, upcoming: 1, ended: 2 }[evState(a)] - { live: 0, upcoming: 1, ended: 2 }[evState(b)]) || num(b.startAt) - num(a.startAt));
 function evStatusPill(e) { const s = evState(e); return '<span class="pill ' + (s === 'live' ? 'ok' : s === 'upcoming' ? 'warn' : '') + '">' + (s === 'live' ? L2('Live', 'চলমান') : s === 'upcoming' ? L2('Upcoming', 'আসছে') : L2('Ended', 'শেষ')) + '</span>'; }
-function evRewardTxt(e) { return num(e.reward) > 0 ? fmt(e.reward, e.rewardUnit === 'token' ? 4 : 2) + ' ' + (e.rewardUnit === 'token' ? esc(tsym()) : sym()) : '—'; }
+function evRewardTxt(e) { return num(e.reward) > 0 ? fmt(e.reward) + ' ' + (e.rewardUnit === 'token' ? esc(tsym()) : sym()) : '—'; }
 SUBS.events = {
   title: () => L2('Events', 'ইভেন্ট'), live: true,
   render: () => {
@@ -4648,7 +4737,7 @@ ACT.evJoin = async d => {
     const pr = await db.ref('eventParticipants/' + e.id + '/' + uid).transaction(c => c ? undefined : { uid, name: tgUser.first_name || 'User', photo: tgUser.photo_url || '', joinedAt: Date.now(), status: 'joined' });
     if (!pr.committed) { await db.ref('events/' + e.id + '/participantCount').transaction(c => Math.max(0, num(c) - 1)); busy(false); return toast(L2('Already joined', 'আগেই যোগ দিয়েছেন')); }
     if (e.rewardMode === 'instant' && num(e.reward) > 0) {
-      const tok = e.rewardUnit === 'token', amt = rnd(e.reward, tok ? 4 : 2); let ok;
+      const tok = e.rewardUnit === 'token', amt = rnd(e.reward, 6); let ok;
       if (tok) { ok = await adjUser('tokenBalance', amt); if (ok) await logLedger({ cat: 'reward', source: 'event', amount: amt, unit: 'token', ref: e.id }); } else ok = await earn(amt, 'event', e.id, 'reward');
       if (ok) { await db.ref('eventParticipants/' + e.id + '/' + uid).update({ status: 'rewarded', reward: amt, rewardedAt: Date.now() }); NT.send(uid, 'event_reward', 'evr_' + e.id, { id: e.id, title: e.title || '', reward: amt, unit: tok ? 'token' : 'main', tsym: tsym() }); }
     } else NT.send(uid, 'event_joined', 'evj_' + e.id, { id: e.id, title: e.title || '' });
@@ -4660,11 +4749,20 @@ ACT.evJoin = async d => {
 /* ---------------------------------------------------------------------
    GIVEAWAY (replaces the Events tile)   giveaways/{id}  ·  giveawayParticipants/{id}/{uid}
    • Join (limit + referral rule checked) • live countdown • Winner list • "My results"
-   Prizes are paid by the admin (Main Balance) — nothing is credited from this page.
+   Prizes are paid by the admin in the giveaway's prize currency (Main or Token) — nothing is credited from this page.
+   PAID giveaways: entry fee (Main or Token) is deducted here with a non-negative transaction; refunds of cancelled giveaways are done by the admin.
 --------------------------------------------------------------------- */
 S.giveaways = {}; S.gwPart = {}; const _gwL = {};
 const gwEndT = g => num(g.endDate || g.endAt);
-function gwState(g) { if (g.status === 'completed') return 'completed'; if (g.status === 'paying') return 'paying'; if (g.status === 'ended' || (gwEndT(g) && nowMs() >= gwEndT(g))) return 'ended'; return 'active'; }
+/* giveaway type / currencies — old giveaways have none of these fields: they are FREE and pay Main Balance */
+const gwType = g => String((g && g.type) || 'free').toLowerCase() === 'paid' ? 'paid' : 'free';
+const gwCurOf = v => String(v || 'main').toLowerCase() === 'token' ? 'token' : 'main';
+const gwPCur = g => gwCurOf(g && g.prizeCurrency);
+const gwECur = g => gwCurOf(g && g.entryCurrency);
+const gwSymOf = c => c === 'token' ? tsym() : sym();
+const gwBalName = c => c === 'token' ? L2('Token Balance', 'টোকেন ব্যালেন্স') : L2('Main Balance', 'মেইন ব্যালেন্স');
+const gwFee = g => gwType(g) === 'paid' ? rnd(num(g.entryFee)) : 0;
+function gwState(g) { if (g.status === 'cancelled') return 'cancelled'; if (g.status === 'completed') return 'completed'; if (g.status === 'paying') return 'paying'; if (g.status === 'ended' || (gwEndT(g) && nowMs() >= gwEndT(g))) return 'ended'; return 'active'; }
 function startGiveawayListeners() {
   db.ref('giveaways').on('value', snap => {
     const o = {}; snap.forEach(c => { const v = c.val(); if (v) o[c.key] = Object.assign({}, v, { id: c.key }); });
@@ -4673,81 +4771,138 @@ function startGiveawayListeners() {
     if (S.booted) { refreshSub(); renderAll(); }
   }, () => {});
 }
-const gwList = () => Object.values(S.giveaways).sort((a, b) => { const o = { active: 0, ended: 1, paying: 1, completed: 2 }; return (o[gwState(a)] - o[gwState(b)]) || (gwState(a) === 'active' ? gwEndT(a) - gwEndT(b) : gwEndT(b) - gwEndT(a)); });
-/* ---- result states: running → waiting → won / not won ---- */
+const gwList = () => Object.values(S.giveaways).sort((a, b) => { const o = { active: 0, ended: 1, paying: 1, completed: 2, cancelled: 3 }; return (o[gwState(a)] - o[gwState(b)]) || (gwState(a) === 'active' ? gwEndT(a) - gwEndT(b) : gwEndT(b) - gwEndT(a)); });
+/* ---- result states: running → waiting → won / not won / cancelled ---- */
 function gwMine(g) {
-  const st = gwState(g), joined = !!S.gwPart[g.id], w = g.winners && g.winners[uid];
-  if (st === 'active') return joined ? { k: 'running', pill: 'ok', ic: 'fa-play-circle', c: 'var(--info)', bg: 'var(--info-soft)', label: L2('Running', 'চলমান'), sub: L2('You are in — the giveaway is still running', 'আপনি অংশ নিয়েছেন — গিভঅ্যাওয়ে এখনো চলছে') } : { k: 'open', pill: 'warn', ic: 'fa-door-open', c: 'var(--warn)', bg: 'var(--warn-soft)', label: L2('Open', 'অংশ নেওয়া যাবে'), sub: '' };
+  const st = gwState(g), p = S.gwPart[g.id], joined = !!p, w = g.winners && g.winners[uid], pc = gwPCur(g);
+  const unpaid = joined && gwType(g) === 'paid' && p.payStatus === 'paying';
+  if (st === 'cancelled') {
+    const fee = joined && gwType(g) === 'paid' ? num(p.fee != null ? p.fee : g.entryFee) : 0, rs = p && p.refundStatus, ec = gwCurOf((p && p.feeCurrency) || g.entryCurrency);
+    if (joined && fee > 0 && rs === 'refunded') return { k: 'cancelled', pill: 'bad', ic: 'fa-ban', c: 'var(--warn)', bg: 'var(--warn-soft)', label: L2('Cancelled — refunded', 'বাতিল — ফেরত দেওয়া হয়েছে'), sub: L2('Your entry fee was returned to your ', 'আপনার এন্ট্রি ফি ফেরত দেওয়া হয়েছে — ') + gwBalName(ec), amt: fee, cur: ec, sym: gwSymOf(ec), refund: true };
+    if (joined && fee > 0) return { k: 'cancelled', pill: 'bad', ic: 'fa-ban', c: 'var(--warn)', bg: 'var(--warn-soft)', label: L2('Cancelled', 'বাতিল'), sub: rs === 'failed' || rs === 'refunding' ? L2('Your refund is being processed.', 'আপনার রিফান্ড প্রক্রিয়াধীন।') : L2('This giveaway was cancelled. Your entry fee will be refunded.', 'গিভঅ্যাওয়ে বাতিল হয়েছে। আপনার এন্ট্রি ফি ফেরত দেওয়া হবে।') };
+    return { k: 'cancelled', pill: 'bad', ic: 'fa-ban', c: 'var(--muted)', bg: 'rgba(255,255,255,.05)', label: L2('Cancelled', 'বাতিল'), sub: '' };
+  }
+  if (st === 'active') return joined ? { k: 'running', pill: 'ok', ic: 'fa-play-circle', c: 'var(--info)', bg: 'var(--info-soft)', label: unpaid ? L2('Payment pending', 'পেমেন্ট যাচাই চলছে') : L2('Running', 'চলমান'), sub: unpaid ? L2('Your entry payment is still being confirmed. Contact support if this stays.', 'আপনার এন্ট্রি পেমেন্ট নিশ্চিত হচ্ছে। দীর্ঘ সময় থাকলে সাপোর্টে জানান।') : L2('You are in — the giveaway is still running', 'আপনি অংশ নিয়েছেন — গিভঅ্যাওয়ে এখনো চলছে') } : { k: 'open', pill: 'warn', ic: 'fa-door-open', c: 'var(--warn)', bg: 'var(--warn-soft)', label: L2('Open', 'অংশ নেওয়া যাবে'), sub: '' };
   if (st === 'completed') {
-    if (w) return { k: 'won', pill: 'ok', ic: 'fa-trophy', c: 'var(--pos)', bg: 'var(--pos-soft)', label: L2('You won!', 'আপনি জিতেছেন!'), sub: L2('Congratulations! The prize was added to your Main Balance.', 'অভিনন্দন! পুরস্কার আপনার মেইন ব্যালেন্সে যোগ হয়েছে।'), amt: num(w.prize) || num(g.reward), rank: num(w.rank) };
+    if (w) return { k: 'won', pill: 'ok', ic: 'fa-trophy', c: 'var(--pos)', bg: 'var(--pos-soft)', label: L2('You won!', 'আপনি জিতেছেন!'), sub: L2('Congratulations! The prize was added to your ', 'অভিনন্দন! পুরস্কার আপনার ') + gwBalName(gwCurOf(w.currency || pc)) + L2('.', ' এ যোগ হয়েছে।'), amt: num(w.prize) || num(g.reward), rank: num(w.rank), cur: gwCurOf(w.currency || pc), sym: gwSymOf(gwCurOf(w.currency || pc)) };
     if (joined) return { k: 'lost', pill: '', ic: 'fa-circle-xmark', c: 'var(--neg)', bg: 'var(--neg-soft)', label: L2('Not won', 'জেতেননি'), sub: L2('You were not selected this time. Better luck next time!', 'এইবার আপনি নির্বাচিত হননি। পরের বার শুভকামনা!') };
     return { k: 'ended', pill: '', ic: 'fa-flag-checkered', c: 'var(--muted)', bg: 'rgba(255,255,255,.05)', label: L2('Ended', 'শেষ'), sub: '' };
   }
   return joined ? { k: 'wait', pill: 'warn', ic: 'fa-hourglass-half', c: 'var(--warn)', bg: 'var(--warn-soft)', label: L2('Waiting for result', 'ফলাফলের অপেক্ষায়'), sub: L2('The giveaway has ended. Winners will be announced soon.', 'গিভঅ্যাওয়ে শেষ হয়েছে। শীঘ্রই বিজয়ী ঘোষণা করা হবে।') } : { k: 'ended', pill: '', ic: 'fa-flag-checkered', c: 'var(--muted)', bg: 'rgba(255,255,255,.05)', label: L2('Ended', 'শেষ'), sub: '' };
 }
 const gwTotal = g => num(g.totalPrize) || num(g.reward) * num(g.winnerCount);
-const gwBanner = m => '<div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:' + m.bg + ';border:1px solid ' + m.c + '"><i class="fas ' + m.ic + '" style="font-size:1.5rem;color:' + m.c + '"></i><div style="min-width:0"><b style="color:' + m.c + ';font-size:.95rem">' + m.label + '</b>' + (m.k === 'won' ? '<div class="num" style="font-size:1.25rem;font-weight:800;color:var(--pos)">+' + fmt(m.amt) + ' ' + sym() + (m.rank ? ' <span class="tiny" style="color:var(--muted)">· ' + L2('Rank', 'র‍্যাঙ্ক') + ' #' + m.rank + '</span>' : '') + '</div>' : '') + (m.sub ? '<div class="tiny" style="margin-top:2px">' + m.sub + '</div>' : '') + '</div></div>';
+const gwBanner = m => '<div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:' + m.bg + ';border:1px solid ' + m.c + '"><i class="fas ' + m.ic + '" style="font-size:1.5rem;color:' + m.c + '"></i><div style="min-width:0"><b style="color:' + m.c + ';font-size:.95rem">' + m.label + '</b>' + (m.k === 'won' || m.refund ? '<div class="num" style="font-size:1.25rem;font-weight:800;color:var(--pos)">+' + fmt(m.amt) + ' ' + (m.sym || sym()) + (m.rank ? ' <span class="tiny" style="color:var(--muted)">· ' + L2('Rank', 'র‍্যাঙ্ক') + ' #' + m.rank + '</span>' : '') + '</div>' : '') + (m.sub ? '<div class="tiny" style="margin-top:2px">' + m.sub + '</div>' : '') + '</div></div>';
 const gwTile = (l, v, c) => '<div style="background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:9px 10px;text-align:center"><div class="tiny" style="font-size:.62rem">' + l + '</div><b class="num" style="font-size:.9rem;' + (c ? 'color:' + c : '') + '">' + v + '</b></div>';
-const gwDetails = (g, p) => { const st = gwState(g), cur = sym(); return '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0">' + gwTile(L2('Per winner', 'প্রতি বিজয়ী'), fmt(num(g.reward)) + ' ' + cur, 'var(--pos)') + gwTile(L2('Winners', 'বিজয়ী'), num(g.winnerCount)) + gwTile(L2('Total prize', 'মোট পুরস্কার'), fmt(gwTotal(g)) + ' ' + cur) + '</div>' +
-  kv(L2('Participants', 'অংশগ্রহণকারী'), num(g.participantCount)) + (p && p.joinedAt ? kv(L2('You joined', 'আপনি অংশ নিয়েছেন'), fdt(p.joinedAt)) : '') +
+/* "total won" across both currencies, e.g. "12.500000 TK + 3.000000 TOKEN" */
+const gwWonSum = list => { const o = { main: 0, token: 0 }; list.forEach(g => { const m = gwMine(g); if (m.k === 'won') o[m.cur || 'main'] += num(m.amt); }); const p = []; if (o.main > 0 || o.token <= 0) p.push(fmt(o.main) + ' ' + sym()); if (o.token > 0) p.push(fmt(o.token) + ' ' + tsym()); return p.join(' + '); };
+const gwDetails = (g, p) => { const st = gwState(g), pc = gwSymOf(gwPCur(g)), paid = gwType(g) === 'paid'; return '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0">' + gwTile(L2('Per winner', 'প্রতি বিজয়ী'), fmt(num(g.reward)) + ' ' + pc, 'var(--pos)') + gwTile(L2('Winners', 'বিজয়ী'), num(g.winnerCount)) + gwTile(L2('Total prize', 'মোট পুরস্কার'), fmt(gwTotal(g)) + ' ' + pc) + '</div>' +
+  kv(L2('Type', 'ধরন'), paid ? '<span class="neg">' + L2('Paid giveaway', 'পেইড গিভঅ্যাওয়ে') + '</span>' : '<span class="pos">' + L2('Free giveaway', 'ফ্রি গিভঅ্যাওয়ে') + '</span>') +
+  (paid ? kv(L2('Entry fee', 'এন্ট্রি ফি'), '<b>' + fmt(gwFee(g)) + ' ' + gwSymOf(gwECur(g)) + '</b> <span class="tiny">(' + gwBalName(gwECur(g)) + ')</span>') : '') +
+  kv(L2('Prize paid in', 'পুরস্কার'), gwBalName(gwPCur(g))) +
+  kv(L2('Participants', 'অংশগ্রহণকারী'), num(g.participantCount) + (num(g.maxParticipants) ? ' / ' + num(g.maxParticipants) : '')) + (p && p.joinedAt ? kv(L2('You joined', 'আপনি অংশ নিয়েছেন'), fdt(p.joinedAt)) : '') +
+  (p && paid && p.payStatus === 'paid' ? kv(L2('Entry paid', 'এন্ট্রি পরিশোধ'), fmt(num(p.fee)) + ' ' + gwSymOf(gwCurOf(p.feeCurrency || g.entryCurrency))) : '') +
+  (p && paid && p.refundStatus === 'refunded' ? kv(L2('Refund', 'রিফান্ড'), '<span class="pos">' + L2('Refunded', 'ফেরত দেওয়া হয়েছে') + (p.refundedAt ? ' · ' + fdt(p.refundedAt) : '') + '</span>') : '') +
   (st === 'active' && gwEndT(g) ? kv(L2('Time left', 'বাকি সময়'), '<span class="js-cd" data-t="' + gwEndT(g) + '">' + cdText(gwEndT(g) - nowMs()) + '</span>') : (gwEndT(g) ? kv(L2('Ended on', 'শেষ হয়েছে'), fdt(gwEndT(g))) : '')) +
   (st === 'completed' && g.completedAt ? kv(L2('Result announced', 'ফলাফল ঘোষণা'), fdt(g.completedAt)) : ''); };
 SUBS.giveaway = {
   title: () => L2('Giveaways', 'গিভঅ্যাওয়ে'), live: true,
   render: () => {
-    const l = gwList(), cur = sym(), mine = l.filter(g => S.gwPart[g.id]), won = mine.filter(g => gwMine(g).k === 'won');
+    const l = gwList(), mine = l.filter(g => S.gwPart[g.id]), won = mine.filter(g => gwMine(g).k === 'won');
     let h = '<div class="card hero" style="margin-top:4px"><div class="card-t"><i class="fas fa-gift"></i> ' + L2('Giveaways', 'গিভঅ্যাওয়ে') + '</div><div class="lbhero-s">' + L2('Join a giveaway for a chance to win rewards.', 'গিভঅ্যাওয়েতে অংশ নিয়ে পুরস্কার জেতার সুযোগ নিন।') + '</div>' +
-      '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px 12px">' + gwTile(L2('Joined', 'অংশ নিয়েছি'), mine.length) + gwTile(L2('Won', 'জিতেছি'), won.length, 'var(--pos)') + gwTile(L2('Total won', 'মোট জয়'), fmt(won.reduce((s, g) => s + gwMine(g).amt, 0)) + ' ' + cur, 'var(--pos)') + '</div>' +
+      '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px 12px">' + gwTile(L2('Joined', 'অংশ নিয়েছি'), mine.length) + gwTile(L2('Won', 'জিতেছি'), won.length, 'var(--pos)') + gwTile(L2('Total won', 'মোট জয়'), gwWonSum(won), 'var(--pos)') + '</div>' +
       '<div style="padding:0 16px 14px"><button class="btn ghost" data-act="gwMineOpen"><i class="fas fa-medal"></i> ' + L2('My results', 'আমার ফলাফল') + '</button></div></div>';
     if (!l.length) return h + '<div class="card">' + emptyHtml('fa-gift', L2('No giveaways right now. Check back soon!', 'এখন কোনো গিভঅ্যাওয়ে নেই। শীঘ্রই আবার দেখুন!')) + '</div>';
     return h + l.map(g => {
-      const st = gwState(g), m = gwMine(g), mx = num(g.maxParticipants), j = num(g.participantCount), full = mx > 0 && j >= mx, needRef = num(g.minRefs), okReq = num(S.user.referrals) >= needRef;
+      const st = gwState(g), m = gwMine(g), mx = num(g.maxParticipants), j = num(g.participantCount), full = mx > 0 && j >= mx, needRef = num(g.minRefs), okReq = num(S.user.referrals) >= needRef, paid = gwType(g) === 'paid';
       let btn;
-      if (st === 'active') btn = m.k === 'running' ? '<button class="btn ghost" disabled><i class="fas fa-circle-check"></i> ' + L2('Joined — running', 'অংশ নেওয়া হয়েছে — চলমান') + '</button>' : '<button class="btn" data-act="gwJoin" data-id="' + esc(g.id) + '"' + (full || !okReq ? ' disabled' : '') + '><i class="fas fa-hand-point-up"></i> ' + (full ? L2('Slots full', 'স্লট পূর্ণ') : !okReq ? L2('Need ', 'প্রয়োজন ') + needRef + L2(' referrals', ' রেফারেল') : L2('Join now', 'অংশ নিন')) + '</button>';
+      if (st === 'active') btn = m.k === 'running' ? '<button class="btn ghost" disabled><i class="fas fa-circle-check"></i> ' + L2('Joined — running', 'অংশ নেওয়া হয়েছে — চলমান') + '</button>' : '<button class="btn" data-act="gwJoin" data-id="' + esc(g.id) + '"' + (full || !okReq ? ' disabled' : '') + '><i class="fas fa-hand-point-up"></i> ' + (full ? L2('Slots full', 'স্লট পূর্ণ') : !okReq ? L2('Need ', 'প্রয়োজন ') + needRef + L2(' referrals', ' রেফারেল') : paid ? L2('Join · ', 'অংশ নিন · ') + fmt(gwFee(g)) + ' ' + gwSymOf(gwECur(g)) : L2('Join now', 'অংশ নিন')) + '</button>';
       else if (st === 'completed') btn = '<button class="btn ghost" data-act="gwWinners" data-id="' + esc(g.id) + '"><i class="fas fa-trophy"></i> ' + L2('Winner results', 'বিজয়ীদের তালিকা') + '</button>';
+      else if (st === 'cancelled') btn = '<button class="btn ghost" disabled><i class="fas fa-ban"></i> ' + L2('Cancelled', 'বাতিল') + '</button>';
       else btn = '<button class="btn ghost" disabled><i class="fas fa-hourglass-half"></i> ' + L2('Waiting for results', 'ফলাফলের অপেক্ষায়') + '</button>';
       return '<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size:.95rem">' + esc(g.title || 'Giveaway') + '</b><span class="pill ' + m.pill + '">' + m.label + '</span></div>' +
+        '<div style="margin-top:6px"><span class="pill ' + (paid ? 'warn' : 'ok') + '">' + (paid ? L2('PAID', 'পেইড') : L2('FREE', 'ফ্রি')) + '</span></div>' +
         (g.description ? '<div class="tiny" style="margin:6px 0 0;white-space:pre-line">' + esc(g.description) + '</div>' : '') + gwDetails(g, S.gwPart[g.id]) +
         (needRef ? kv(L2('Min referrals', 'ন্যূনতম রেফারেল'), '<span class="' + (okReq ? 'pos' : 'neg') + '">' + num(S.user.referrals) + ' / ' + needRef + '</span>') : '') +
-        (m.k === 'won' || m.k === 'lost' ? '<div style="margin-top:10px">' + gwBanner(m) + '</div>' : '') + '<div style="margin-top:12px">' + btn + '</div></div>';
+        (m.k === 'won' || m.k === 'lost' || m.k === 'cancelled' ? '<div style="margin-top:10px">' + gwBanner(m) + '</div>' : '') + '<div style="margin-top:12px">' + btn + '</div></div>';
     }).join('');
   }
 };
 let _gwBusy = false;
-ACT.gwJoin = async d => {
-  const g = S.giveaways[d.id]; if (!g || _gwBusy) return; if (!featOn('giveaway')) return toast(t('feat_off'));
+/* Step 1 — checks. Free giveaway joins at once; a PAID giveaway first shows the fee + accepted balance and asks for confirmation. */
+ACT.gwJoin = d => {
+  const g = S.giveaways[d.id]; if (!g || _gwBusy) return; if (!svcOn('giveaway')) return toast(svcMsg('giveaway'));
   if (gwState(g) !== 'active') return toast(L2('This giveaway is closed', 'গিভঅ্যাওয়ে বন্ধ'));
   if (num(S.user.referrals) < num(g.minRefs)) return toast(L2('Requirements not met', 'শর্ত পূরণ হয়নি'));
-  _gwBusy = true; busy(true, t('processing'), 40); const mx = num(g.maxParticipants); let counted = false;
-  try {
-    const r = await db.ref('giveaways/' + g.id + '/participantCount').transaction(c => (mx > 0 && num(c) >= mx) ? undefined : num(c) + 1);
-    if (!r.committed) { busy(false); return toast(L2('Slots are full', 'স্লট পূর্ণ')); } counted = true;
-    const pr = await db.ref('giveawayParticipants/' + g.id + '/' + uid).transaction(c => c ? undefined : { uid, name: tgUser.first_name || 'User', photo: tgUser.photo_url || '', joinedAt: Date.now() });
-    if (!pr.committed) { await db.ref('giveaways/' + g.id + '/participantCount').transaction(c => Math.max(0, num(c) - 1)); busy(false); return toast(L2('Already joined', 'আগেই অংশ নিয়েছেন')); }
-    NT.send(uid, 'gw_joined', 'gwj_' + g.id, { id: g.id, title: g.title || '', reward: g.reward });
-    busy(false); toast(L2('You joined the giveaway', 'গিভঅ্যাওয়েতে অংশ নিয়েছেন'));
-  } catch (err) { console.error(err); if (counted) { try { await db.ref('giveaways/' + g.id + '/participantCount').transaction(c => Math.max(0, num(c) - 1)); } catch (x) {} } busy(false); toast(t('fail_generic')); }
-  finally { _gwBusy = false; busy(false); }
+  if (S.gwPart[g.id]) return toast(L2('Already joined', 'আগেই অংশ নিয়েছেন'));
+  if (gwType(g) !== 'paid') return gwJoinRun(g.id);
+  const fee = gwFee(g), ec = gwECur(g), bal = ec === 'token' ? num(S.user.tokenBalance) : num(S.user.balance);
+  if (!(fee > 0)) return toast(t('fail_generic'));
+  openSheet('<h3><i class="fas fa-ticket" style="color:var(--accent)"></i>' + L2('Confirm entry', 'এন্ট্রি নিশ্চিত করুন') + '</h3><div class="tiny" style="margin:2px 0 10px">' + esc(g.title || 'Giveaway') + '</div>' +
+    kv(L2('Entry fee', 'এন্ট্রি ফি'), '<b class="neg">' + fmt(fee) + ' ' + gwSymOf(ec) + '</b>') + kv(L2('Paid from', 'কাটা হবে'), gwBalName(ec)) + kv(L2('Your balance', 'আপনার ব্যালেন্স'), '<span class="' + (bal >= fee ? 'pos' : 'neg') + '">' + fmt(bal) + ' ' + gwSymOf(ec) + '</span>') +
+    kv(L2('Prize per winner', 'প্রতি বিজয়ীর পুরস্কার'), fmt(num(g.reward)) + ' ' + gwSymOf(gwPCur(g)) + ' (' + gwBalName(gwPCur(g)) + ')') +
+    (bal < fee ? '<div class="note bad" style="margin-top:10px"><i class="fas fa-triangle-exclamation"></i><span>' + L2('Not enough ', 'পর্যাপ্ত ') + gwBalName(ec) + L2(' to join this giveaway.', ' নেই।') + '</span></div>' : '<div class="tiny" style="margin-top:10px">' + L2('The fee is deducted now and is only refunded if the giveaway is cancelled.', 'ফি এখনই কাটা হবে এবং গিভঅ্যাওয়ে বাতিল হলেই ফেরত দেওয়া হবে।') + '</div>') +
+    '<button class="btn" data-act="gwJoinGo" data-id="' + esc(g.id) + '" style="margin-top:12px"' + (bal < fee ? ' disabled' : '') + '><i class="fas fa-circle-check"></i> ' + L2('Pay ', 'পরিশোধ করুন ') + fmt(fee) + ' ' + gwSymOf(ec) + L2(' & join', ' ও অংশ নিন') + '</button><button class="btn ghost" data-act="closeSheet" style="margin-top:8px">' + L2('Cancel', 'বাতিল') + '</button>');
 };
+ACT.gwJoinGo = d => { closeSheet(); return gwJoinRun(d.id); };
+/* Step 2 — the actual join. Order matters for safety:
+   slot reserved → participant record created (create-only transaction = duplicate guard, payStatus 'paying') → fee deducted by a
+   transaction that cannot go below zero → participant marked 'paid' + ledger entry. Any failure before the deduction rolls everything back. */
+async function gwJoinRun(id) {
+  if (!svcOn('giveaway')) return toast(svcMsg('giveaway'));
+  if (_gwBusy) return; _gwBusy = true; busy(true, t('processing'), 40);
+  let counted = false, created = false, charged = false, g = null; const pref = 'giveawayParticipants/' + id + '/' + uid, txId = 'GWE' + Date.now().toString(36).toUpperCase() + rid();
+  try {
+    const live = (await db.ref('giveaways/' + id).once('value')).val(); if (!live) { busy(false); return toast(t('fail_generic')); }
+    g = Object.assign({}, live, { id });
+    if (gwState(g) !== 'active') { busy(false); return toast(L2('This giveaway is closed', 'গিভঅ্যাওয়ে বন্ধ')); }
+    if (num(S.user.referrals) < num(g.minRefs)) { busy(false); return toast(L2('Requirements not met', 'শর্ত পূরণ হয়নি')); }
+    const paid = gwType(g) === 'paid', fee = gwFee(g), ec = gwECur(g), fld = ec === 'token' ? 'tokenBalance' : 'balance', mx = num(g.maxParticipants);
+    if (paid && !(fee > 0)) { busy(false); return toast(t('fail_generic')); }
+    const r = await db.ref('giveaways/' + id + '/participantCount').transaction(c => (mx > 0 && num(c) >= mx) ? undefined : num(c) + 1);
+    if (!r.committed) { busy(false); return toast(L2('Slots are full', 'স্লট পূর্ণ')); } counted = true;
+    const rec = { uid, name: tgUser.first_name || 'User', photo: tgUser.photo_url || '', joinedAt: Date.now() };
+    if (paid) Object.assign(rec, { payStatus: 'paying', fee, feeCurrency: ec, txId });
+    const pr = await db.ref(pref).transaction(c => c ? undefined : rec);
+    if (!pr.committed) { await db.ref('giveaways/' + id + '/participantCount').transaction(c => Math.max(0, num(c) - 1)); counted = false; busy(false); return toast(L2('Already joined', 'আগেই অংশ নিয়েছেন')); } created = true;
+    if (paid) {
+      const ok = await adjUser(fld, -fee);
+      if (!ok) {
+        await db.ref(pref).transaction(c => (c && c.txId === txId && c.payStatus === 'paying') ? null : undefined);
+        await db.ref('giveaways/' + id + '/participantCount').transaction(c => Math.max(0, num(c) - 1)); counted = false; created = false;
+        busy(false); return toast(L2('Not enough ', 'পর্যাপ্ত ') + gwBalName(ec) + L2('', ' নেই'));
+      }
+      charged = true;
+      await logLedger({ cat: 'other', source: 'giveaway_entry', amount: -fee, unit: ec, ref: id, note: (g.title || '') + ' · ' + txId });
+      await db.ref(pref).update({ payStatus: 'paid', paidAt: Date.now() });
+    }
+    NT.send(uid, 'gw_joined', 'gwj_' + id, { id, title: g.title || '', reward: g.reward, unit: gwPCur(g), tsym: tsym(), fee: paid ? fee : 0, feeUnit: ec });
+    busy(false); toast(paid ? L2('Entry paid — you joined the giveaway', 'এন্ট্রি পরিশোধ — গিভঅ্যাওয়েতে অংশ নিয়েছেন') : L2('You joined the giveaway', 'গিভঅ্যাওয়েতে অংশ নিয়েছেন'));
+  } catch (err) {
+    console.error(err);
+    if (!charged) { try { if (created) await db.ref(pref).transaction(c => (c && c.txId === txId && c.payStatus === 'paying') ? null : undefined); } catch (x) {} try { if (counted) await db.ref('giveaways/' + id + '/participantCount').transaction(c => Math.max(0, num(c) - 1)); } catch (x) {} busy(false); toast(t('fail_generic')); }
+    else { busy(false); toast(L2('Payment taken but confirmation failed — do not retry. Ref: ', 'পেমেন্ট কাটা হয়েছে কিন্তু নিশ্চিতকরণ ব্যর্থ — আবার চেষ্টা করবেন না। রেফ: ') + txId); }
+  }
+  finally { _gwBusy = false; busy(false); }
+}
 /* Winner results of one giveaway — summary, my result, full ranked list */
 ACT.gwWinners = d => {
-  const g = S.giveaways[d.id]; if (!g) return; const cur = sym(), m = gwMine(g), ws = Object.keys(g.winners || {}).map(u => Object.assign({ uid: u }, g.winners[u])).sort((a, b) => num(a.rank) - num(b.rank)), paid = ws.reduce((s, w) => s + (num(w.prize) || num(g.reward)), 0);
+  const g = S.giveaways[d.id]; if (!g) return; const cur = gwSymOf(gwPCur(g)), m = gwMine(g), ws = Object.keys(g.winners || {}).map(u => Object.assign({ uid: u }, g.winners[u])).sort((a, b) => num(a.rank) - num(b.rank)), paid = ws.reduce((s, w) => s + (num(w.prize) || num(g.reward)), 0);
   openSheet('<h3><i class="fas fa-trophy" style="color:var(--accent)"></i>' + esc(g.title || 'Giveaway') + '</h3>' +
     '<div style="margin:4px 0 12px">' + (S.gwPart[g.id] ? gwBanner(m) : '<div class="tiny">' + L2('You did not take part in this giveaway.', 'আপনি এই গিভঅ্যাওয়েতে অংশ নেননি।') + '</div>') + '</div>' +
     '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px">' + gwTile(L2('Participants', 'অংশগ্রহণকারী'), num(g.participantCount)) + gwTile(L2('Winners', 'বিজয়ী'), ws.length || num(g.winnerCount)) + gwTile(L2('Total paid', 'মোট প্রদান'), fmt(paid || gwTotal(g)) + ' ' + cur, 'var(--pos)') + '</div>' +
-    (g.completedAt ? kv(L2('Result announced', 'ফলাফল ঘোষণা'), fdt(g.completedAt)) : '') + kv(L2('Prize per winner', 'প্রতি বিজয়ীর পুরস্কার'), '<span class="pos">' + fmt(num(g.reward)) + ' ' + cur + '</span>') +
+    (g.completedAt ? kv(L2('Result announced', 'ফলাফল ঘোষণা'), fdt(g.completedAt)) : '') + kv(L2('Prize per winner', 'প্রতি বিজয়ীর পুরস্কার'), '<span class="pos">' + fmt(num(g.reward)) + ' ' + cur + '</span>') + kv(L2('Prize paid in', 'পুরস্কার'), gwBalName(gwPCur(g))) +
     '<div class="sec" style="margin-top:12px"><span>' + L2('Winner list', 'বিজয়ীদের তালিকা') + ' (' + ws.length + ')</span></div>' +
-    (ws.length ? ws.map(w => { const me = String(w.uid) === String(uid); return '<div class="lbw' + (me ? ' me' : '') + '"><span class="lbw-r">' + (num(w.rank) <= 3 ? ['🥇', '🥈', '🥉'][num(w.rank) - 1] : '#' + num(w.rank)) + '</span><div class="rm" style="flex:1;min-width:0"><div class="rt1">' + esc((w.name || 'User').substring(0, 22)) + (me ? ' <span class="tiny pos">(' + L2('you', 'আপনি') + ')</span>' : '') + '</div></div><span class="lbw-a">+' + fmt(num(w.prize) || num(g.reward)) + ' <small>' + cur + '</small></span></div>'; }).join('') : emptyHtml('fa-info-circle', L2('Winner details coming soon', 'বিজয়ীর তথ্য শীঘ্রই আসবে'))) +
+    (ws.length ? ws.map(w => { const me = String(w.uid) === String(uid); return '<div class="lbw' + (me ? ' me' : '') + '"><span class="lbw-r">' + (num(w.rank) <= 3 ? ['🥇', '🥈', '🥉'][num(w.rank) - 1] : '#' + num(w.rank)) + '</span><div class="rm" style="flex:1;min-width:0"><div class="rt1">' + esc((w.name || 'User').substring(0, 22)) + (me ? ' <span class="tiny pos">(' + L2('you', 'আপনি') + ')</span>' : '') + '</div></div><span class="lbw-a">+' + fmt(num(w.prize) || num(g.reward)) + ' <small>' + gwSymOf(gwCurOf(w.currency || g.prizeCurrency)) + '</small></span></div>'; }).join('') : emptyHtml('fa-info-circle', L2('Winner details coming soon', 'বিজয়ীর তথ্য শীঘ্রই আসবে'))) +
     '<button class="btn ghost" data-act="closeSheet" style="margin-top:12px">' + L2('Close', 'বন্ধ করুন') + '</button>');
 };
 /* My results — grouped by status with filters */
 let GWF = 'all';
-const GWFS = [['all', 'All', 'সব'], ['running', 'Running', 'চলমান'], ['wait', 'Waiting', 'অপেক্ষায়'], ['won', 'Won', 'জয়ী'], ['lost', 'Not won', 'জেতেননি']];
+const GWFS = [['all', 'All', 'সব'], ['running', 'Running', 'চলমান'], ['wait', 'Waiting', 'অপেক্ষায়'], ['won', 'Won', 'জয়ী'], ['lost', 'Not won', 'জেতেননি'], ['cancelled', 'Cancelled', 'বাতিল']];
 function gwMineHtml() {
-  const cur = sym(), all = gwList().filter(g => S.gwPart[g.id]), pr = { running: 0, wait: 1, won: 2, lost: 3, ended: 4 }, cnt = f => f === 'all' ? all.length : all.filter(g => gwMine(g).k === f).length;
+  const all = gwList().filter(g => S.gwPart[g.id]), pr = { running: 0, wait: 1, won: 2, lost: 3, cancelled: 4, ended: 5 }, cnt = f => f === 'all' ? all.length : all.filter(g => gwMine(g).k === f).length;
   const l = all.filter(g => GWF === 'all' || gwMine(g).k === GWF).sort((a, b) => (pr[gwMine(a).k] - pr[gwMine(b).k]) || (num(b.completedAt) || gwEndT(b)) - (num(a.completedAt) || gwEndT(a))), won = all.filter(g => gwMine(g).k === 'won');
   return '<h3><i class="fas fa-medal" style="color:var(--accent)"></i>' + L2('My giveaway results', 'আমার গিভঅ্যাওয়ে ফলাফল') + '</h3>' +
-    '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 12px">' + gwTile(L2('Joined', 'অংশ'), all.length) + gwTile(L2('Running', 'চলমান'), cnt('running'), 'var(--info)') + gwTile(L2('Won', 'জয়'), won.length, 'var(--pos)') + gwTile(L2('Total won', 'মোট'), fmt(won.reduce((s, g) => s + gwMine(g).amt, 0)), 'var(--pos)') + '</div>' +
+    '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 12px">' + gwTile(L2('Joined', 'অংশ'), all.length) + gwTile(L2('Running', 'চলমান'), cnt('running'), 'var(--info)') + gwTile(L2('Won', 'জয়'), won.length, 'var(--pos)') + gwTile(L2('Total won', 'মোট'), gwWonSum(won), 'var(--pos)') + '</div>' +
     '<div class="chips">' + GWFS.map(f => '<button class="chip ' + (GWF === f[0] ? 'on' : '') + '" data-act="gwMineF" data-id="' + f[0] + '">' + L2(f[1], f[2]) + '<span class="cnt">' + cnt(f[0]) + '</span></button>').join('') + '</div>' +
     (l.length ? l.map(g => { const m = gwMine(g), p = S.gwPart[g.id]; return '<div class="card" style="margin:0 0 12px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px"><b>' + esc(g.title || 'Giveaway') + '</b><span class="pill ' + m.pill + '">' + m.label + '</span></div>' + gwBanner(m) + gwDetails(g, p) +
       (gwState(g) === 'completed' ? '<button class="btn ghost" data-act="gwWinners" data-id="' + esc(g.id) + '" style="margin-top:10px"><i class="fas fa-trophy"></i> ' + L2('Winner list', 'বিজয়ীদের তালিকা') + '</button>' : '') + '</div>'; }).join('') : emptyHtml('fa-gift', all.length ? L2('Nothing in this filter', 'এই ফিল্টারে কিছু নেই') : L2('You have not joined any giveaway yet', 'আপনি এখনো কোনো গিভঅ্যাওয়েতে অংশ নেননি'))) +
@@ -4993,7 +5148,7 @@ function lbBump() {}
   const mst = () => GC.derive((S.user || {}).mining, mcfg(), nowMs());
   const tk = () => { try { return tsym(); } catch (e) { return 'TOKEN'; } };
   const tbal = () => num((S.user || {}).tokenBalance);
-  const f4 = v => fmt(v, 4);
+  const f4 = v => fmt(v);
   const T2 = (e, b) => L2(e, b);
   const dt = ts => ts ? fdate(ts) + ' ' + ftime(ts) : '—';
   const secure = () => cfg('gameServer').secure === true;
@@ -5293,8 +5448,8 @@ function lbBump() {}
   function tkLoad() { if (TK.on) return; TK.on = true; try { ensureActiveTasksListener(); } catch (e) {} db.ref('taskStarts/' + uid).on('value', s => { TK.start = s.exists() ? s.val() : {}; renderAll(); }, () => { TK.start = {}; renderAll(); }); }
   function taskList() {
     const out = [], w = cfg('webTasks'), done = (S.user || {}).taskHistory || {};
-    Object.keys(w).forEach(k => { const x = w[k]; if (!taskLive(x)) return; out.push({ id: k, kind: 'web', title: x.name || x.title || 'Task', desc: x.description || x.desc || '', cat: x.category || T2('Official', 'অফিসিয়াল'), reward: num(x.reward), url: x.url, icon: x.icon, done: !!done[k], raw: x, lock: num(x.minReferrals) > num((S.user || {}).referrals) ? T2('Needs ' + num(x.minReferrals) + ' referrals', num(x.minReferrals) + ' রেফারেল দরকার') : (num(x.completionLimit) > 0 && num(x.completedCount) >= num(x.completionLimit)) ? T2('All slots taken', 'স্লট শেষ') : '' }); });
-    (S.activeTasks || []).forEach(x => { if (x.status !== 'active') return; const mine = String(x.creatorId) === uid, had = !!(x.participants && x.participants[uid]); out.push({ id: x.taskId, kind: 'active', title: x.type || 'Task', desc: x.link || '', cat: T2('Community', 'কমিউনিটি'), reward: num(x.reward), url: x.link, done: had, raw: x, lock: mine ? T2('Your own task', 'আপনার নিজের টাস্ক') : num(x.participantsCompleted) >= num(x.participantLimit) ? T2('All slots taken', 'স্লট শেষ') : '' }); });
+    Object.keys(w).forEach(k => { const x = w[k]; if (!taskLive(x)) return; out.push({ id: k, kind: 'web', title: x.name || x.title || 'Task', desc: x.description || x.desc || '', cat: x.category || T2('Official', 'অফিসিয়াল'), reward: num(x.reward), rcur: twCur(x), url: x.url, icon: x.icon, done: !!done[k], raw: x, lock: num(x.minReferrals) > num((S.user || {}).referrals) ? T2('Needs ' + num(x.minReferrals) + ' referrals', num(x.minReferrals) + ' রেফারেল দরকার') : (num(x.completionLimit) > 0 && num(x.completedCount) >= num(x.completionLimit)) ? T2('All slots taken', 'স্লট শেষ') : '' }); });
+    (S.activeTasks || []).forEach(x => { if (x.status !== 'active') return; const mine = String(x.creatorId) === uid, had = !!(x.participants && x.participants[uid]); out.push({ id: x.taskId, kind: 'active', title: x.type || 'Task', desc: x.link || '', cat: T2('Community', 'কমিউনিটি'), reward: num(x.reward), url: x.link, done: had, raw: x, lock: mine ? T2('Your own task', 'আপনার নিজের টাস্ক') : !svcOn('createTask') ? svcMsg('createTask') : (!x.unlimited && num(x.participantsCompleted) >= num(x.participantLimit)) ? T2('FULL — all slots taken', 'পূর্ণ — সব স্লট শেষ') : '' }); });
     return out;
   }
   function tstate(x) {
@@ -5311,7 +5466,7 @@ function lbBump() {}
     else if (x.s === 'WAITING') btn = '<button class="btn" data-act="mxTaskVerify" data-id="' + esc(x.id) + '"><i class="fas fa-shield-check"></i> ' + T2('VERIFY', 'ভেরিফাই') + '</button><button class="btn ghost" style="margin-top:8px" data-act="mxTaskGo" data-id="' + esc(x.id) + '"><i class="fas fa-arrow-up-right-from-square"></i> ' + T2('Open task again', 'আবার খুলুন') + '</button>';
     else btn = '<button class="btn" data-act="mxTaskGo" data-id="' + esc(x.id) + '"><i class="fas fa-arrow-up-right-from-square"></i> ' + T2('GO TO TASK', 'টাস্কে যান') + '</button>' + (x.s === 'FAILED' ? '<div class="tiny" style="color:var(--neg);margin-top:8px">' + esc(TK.fail[x.id]) + '</div>' : '');
     const bar = x.s === 'IN_PROGRESS' ? '<div class="mx-bar" style="margin:10px 0"><i data-mx-bar="' + st0 + ',' + end + '" style="width:' + Math.min(100, (nowMs() - num(st0)) / (tsec() * 10)).toFixed(1) + '%"></i></div>' : '';
-    return '<div class="mx-tk ' + x.s.toLowerCase() + '"><div class="mx-between"><div class="mx-row" style="min-width:0">' + (x.icon ? '<img class="mx-tki" src="' + esc(x.icon) + '" onerror="this.style.display=\'none\'">' : '<span class="mx-tki"><i class="fas fa-list-check"></i></span>') + '<div style="min-width:0"><b class="mx-tkt">' + esc(x.title) + '</b><div class="mx-row" style="gap:6px;margin-top:4px">' + chip('', esc(x.cat)) + chip(sc[2], T2(sc[0], sc[1])) + '</div></div></div><div class="mx-tkr"><small>' + T2('Reward', 'রিওয়ার্ড') + '</small><b>' + fmt(x.reward) + '<em>' + esc(sym()) + '</em></b></div></div>' + (x.desc ? '<p class="mx-tkd">' + esc(String(x.desc).slice(0, 140)) + '</p>' : '') + bar + btn + '</div>';
+    return '<div class="mx-tk ' + x.s.toLowerCase() + '"><div class="mx-between"><div class="mx-row" style="min-width:0">' + (x.icon ? '<img class="mx-tki" src="' + esc(x.icon) + '" onerror="this.style.display=\'none\'">' : '<span class="mx-tki"><i class="fas fa-list-check"></i></span>') + '<div style="min-width:0"><b class="mx-tkt">' + esc(x.title) + '</b><div class="mx-row" style="gap:6px;margin-top:6px;flex-wrap:wrap">' + chip('', esc(x.cat)) + chip(sc[2], T2(sc[0], sc[1])) + '</div></div></div></div>' + (x.desc ? '<p class="mx-tkd">' + esc(String(x.desc).slice(0, 140)) + '</p>' : '') + '<div class="mx-tkrw"><span><i class="fas fa-coins"></i> ' + T2('Reward', 'রিওয়ার্ড') + '</span><b>' + fmt(x.reward) + '<em>' + esc(x.rcur === 'token' ? tsym() : sym()) + '</em></b></div>' + bar + btn + '</div>';
   }
   function tkHtml() {
     if (!S.cfgReady || TK.start === null) return '<div class="mx-sk"></div><div class="mx-sk"></div>';
@@ -5321,15 +5476,15 @@ function lbBump() {}
     h += '<div class="mx-tabs mx-tkseg">' + [['official', 'fa-shield-halved', T2('Official', 'অফিসিয়াল')], ['community', 'fa-users', T2('Community', 'কমিউনিটি')], ['create', 'fa-rocket', T2('Create', 'তৈরি')], ['mine', 'fa-crown', T2('My Tasks', 'আমার টাস্ক')], ['history', 'fa-clock-rotate-left', T2('History', 'ইতিহাস')]].map(x => '<button class="' + (TK.tab === x[0] ? 'on' : '') + '" data-act="mxTkTab" data-id="' + x[0] + '"><i class="fas ' + x[1] + '"></i> ' + x[2] + '</button>').join('') + '</div>';
     if (TK.tab === 'create') return h;
     if (TK.tab === 'history') {
-      const th = (S.user || {}).taskHistory || {}, ah = (S.user || {}).activeTaskHistory || {}, w = cfg('webTasks'), rows = Object.keys(th).map(k => ({ t: num(th[k]), n: (w[k] || {}).name || k, r: num((w[k] || {}).reward), c: T2('Official', 'অফিসিয়াল') })).concat(Object.keys(ah).map(k => ({ t: num(ah[k].timestamp), n: T2('Community task', 'কমিউনিটি টাস্ক'), r: num(ah[k].reward), c: T2('Community', 'কমিউনিটি') }))).sort((a, b) => b.t - a.t).slice(0, 50);
-      return h + (rows.length ? '<div class="mx-box flat">' + rows.map(x => '<div class="mx-lv own"><div class="n"><i class="fas fa-check"></i></div><div class="m">' + esc(String(x.n).slice(0, 40)) + '<small>' + x.c + ' · ' + dt(x.t) + '</small></div><div class="r">' + (x.r ? '+' + fmt(x.r) + ' ' + sym() : '') + '</div></div>').join('') + '</div>' : empty('fa-clock-rotate-left', T2('No completed tasks yet', 'এখনও কোনো টাস্ক সম্পন্ন হয়নি')));
+      const th = (S.user || {}).taskHistory || {}, ah = (S.user || {}).activeTaskHistory || {}, w = cfg('webTasks'), rows = Object.keys(th).map(k => ({ t: num(th[k]), n: (w[k] || {}).name || k, r: num((w[k] || {}).reward), u: twSym(w[k]), c: T2('Official', 'অফিসিয়াল') })).concat(Object.keys(ah).map(k => ({ t: num(ah[k].timestamp), n: T2('Community task', 'কমিউনিটি টাস্ক'), r: num(ah[k].reward), u: sym(), c: T2('Community', 'কমিউনিটি') }))).sort((a, b) => b.t - a.t).slice(0, 50);
+      return h + (rows.length ? '<div class="mx-box flat">' + rows.map(x => '<div class="mx-lv own"><div class="n"><i class="fas fa-check"></i></div><div class="m">' + esc(String(x.n).slice(0, 40)) + '<small>' + x.c + ' · ' + dt(x.t) + '</small></div><div class="r">' + (x.r ? '+' + fmt(x.r) + ' ' + (x.u || sym()) : '') + '</div></div>').join('') + '</div>' : empty('fa-clock-rotate-left', T2('No completed tasks yet', 'এখনও কোনো টাস্ক সম্পন্ন হয়নি')));
     }
     if (TK.tab === 'mine') {
       tkMineLoad(); const ids = Object.keys((S.user || {}).createdTasks || {}); if (!ids.length) return h + empty('fa-crown', T2('You have not created any task yet. Use the Create tab.', 'আপনি এখনও কোনো টাস্ক তৈরি করেননি। "তৈরি" ট্যাব ব্যবহার করুন।'));
       const SM = { pending: [T2('Awaiting approval', 'অনুমোদনের অপেক্ষায়'), 'warn'], active: [T2('Live', 'চালু'), 'ok'], completed: [T2('Completed', 'সম্পন্ন'), 'on'], rejected: [T2('Rejected', 'বাতিল'), 'bad'] };
       const rows = ids.map(id => Object.assign({ taskId: id }, (TK.mine[id] || (S.activeTasks || []).find(a => a.taskId === id) || {}))).sort((a, b) => num(b.createdAt || b.timestamp) - num(a.createdAt || a.timestamp));
       return h + rows.map(x => { const s = SM[x.status] || [x.status ? esc(String(x.status)) : '…', ''], dn = num(x.participantsCompleted != null ? x.participantsCompleted : x.participants), lim = Math.max(1, num(x.participantLimit || x.maxParticipants));
-        return '<div class="mx-tk"><div class="mx-between"><div style="min-width:0"><b class="mx-tkt">' + esc(x.type || x.name || 'Task') + '</b><div class="tiny" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:210px">' + esc(x.link || x.url || '') + '</div></div>' + chip(s[1], s[0]) + '</div><div class="mx-bar" style="margin:10px 0"><i style="width:' + Math.min(100, dn / lim * 100).toFixed(1) + '%"></i></div><div class="mx-between tiny"><span>' + dn + '/' + lim + ' ' + T2('done', 'সম্পন্ন') + '</span><span>' + T2('Reward', 'রিওয়ার্ড') + ' ' + fmt(num(x.reward)) + ' ' + esc(sym()) + ' · ' + T2('Cost', 'খরচ') + ' ' + fmt(num(x.totalCost) + num(x.fee)) + '</span></div></div>'; }).join('');
+        return '<div class="mx-tk"><div class="mx-between"><div style="min-width:0"><b class="mx-tkt">' + esc(x.type || x.name || 'Task') + '</b><div class="tiny" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:210px">' + esc(x.link || x.url || '') + '</div></div>' + chip(s[1], s[0]) + '</div><div class="mx-bar" style="margin:10px 0"><i style="width:' + Math.min(100, dn / lim * 100).toFixed(1) + '%"></i></div><div class="mx-between tiny"><span>' + dn + '/' + lim + ' ' + T2('done', 'সম্পন্ন') + '</span></div><div class="mx-tkrw"><span><i class="fas fa-coins"></i> ' + T2('Reward', 'রিওয়ার্ড') + '</span><b>' + fmt(num(x.reward)) + '<em>' + esc(sym()) + '</em></b></div><div class="mx-tkrw cost"><span><i class="fas fa-receipt"></i> ' + T2('Cost', 'খরচ') + '</span><b>' + fmt(num(x.totalCost) + num(x.fee)) + '<em>' + esc(sym()) + '</em></b></div></div>'; }).join('');
     }
     h += '<div class="mx-search"><i class="fas fa-magnifying-glass"></i><input data-in="mxTkQ" value="' + esc(TK.q) + '" placeholder="' + T2('Search tasks…', 'টাস্ক খুঁজুন…') + '"></div><div class="mx-tabs">' + [['all', T2('All', 'সব')], ['AVAILABLE', T2('Available', 'উপলব্ধ')], ['pending', T2('Pending', 'চলমান')], ['COMPLETED', T2('Completed', 'সম্পন্ন')]].map(x => '<button class="' + (TK.f === x[0] ? 'on' : '') + '" data-act="mxTkF" data-id="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>';
     const q = TK.q.trim().toLowerCase(), kind = TK.tab === 'official' ? 'web' : 'active';
@@ -5360,7 +5515,7 @@ function lbBump() {}
   ACT.mxTkTab = d => { TK.tab = d.id; if (d.id === 'mine') TK.mineL = {}; tkPaint(); };
   const findTask = id => taskList().find(x => x.id === id);
   ACT.mxTaskGo = async d => {
-    const x = findTask(d.id); if (!x || TK.busy) return; if (x.lock) return toast(x.lock); if (!featOn('tasks') && x.kind === 'web') return toast(t('feat_off'));
+    const x = findTask(d.id); if (!x || TK.busy) return; if (x.lock) return toast(x.lock); if (!featOn('tasks') && x.kind === 'web') return toast(t('feat_off')); if (x.kind === 'active' && !svcOn('createTask')) return toast(svcMsg('createTask'));
     TK.busy = true; delete TK.fail[x.id];
     try {
       const ref = db.ref('taskStarts/' + uid + '/' + x.id);
@@ -5381,10 +5536,10 @@ function lbBump() {}
         const w = x.raw, k = x.id; if (!taskLive(w)) return fail(t('feat_off'));
         const r = await db.ref('users/' + uid + '/taskHistory/' + k).transaction(c => c ? undefined : nowMs()); if (!r.committed) return fail(t('task_already'));
         if (num(w.completionLimit) > 0) { const cc = await db.ref('config/webTasks/' + k + '/completedCount').transaction(c => num(c) >= num(w.completionLimit) ? undefined : num(c) + 1); if (!cc.committed) { await db.ref('users/' + uid + '/taskHistory/' + k).remove(); return fail(t('task_full')); } }
-        if (await earn(num(w.reward), 'task', k)) { ok = true; toast('+' + num(w.reward) + ' ' + sym() + ' ' + t('task_done')); NT.send(uid, 'task_done', 'taskdone_' + k, { id: k, title: w.title || w.name || '', type: 'Web' }); NT.send(uid, 'task_reward', 'taskrw_' + k, { id: k, title: w.title || w.name || '', reward: num(w.reward) }); }
+        if (await earnTask(w, k)) { ok = true; toast('+' + num(w.reward) + ' ' + twSym(w) + ' ' + t('task_done')); NT.send(uid, 'task_done', 'taskdone_' + k, { id: k, title: w.title || w.name || '', type: 'Web' }); NT.send(uid, 'task_reward', 'taskrw_' + k, { id: k, title: w.title || w.name || '', reward: num(w.reward), unit: twCur(w), tsym: tsym() }); }
         else { await db.ref('users/' + uid + '/taskHistory/' + k).remove(); if (num(w.completionLimit) > 0) db.ref('config/webTasks/' + k + '/completedCount').transaction(c => Math.max(0, num(c) - 1)); return fail(t('fail_generic')); }
       } else {
-        const id = x.id, r = await db.ref('activeTasks/' + id).transaction(c => { if (!c) return c; if (c.status !== 'active' || String(c.creatorId) === uid) return; const dn = num(c.participantsCompleted), lim = num(c.participantLimit); if (dn >= lim || (c.participants && c.participants[uid])) return; c.participants = c.participants || {}; c.participants[uid] = { timestamp: nowMs(), name: tgUser.first_name || 'User' }; c.participantsCompleted = dn + 1; if (dn + 1 >= lim) c.status = 'completed'; return c; });
+        const id = x.id, r = await db.ref('activeTasks/' + id).transaction(c => { if (!c) return c; if (c.status !== 'active' || String(c.creatorId) === uid) return; const dn = num(c.participantsCompleted), lim = num(c.participantLimit); if ((!c.unlimited && dn >= lim) || (c.participants && c.participants[uid])) return; c.participants = c.participants || {}; c.participants[uid] = { timestamp: nowMs(), name: tgUser.first_name || 'User' }; c.participantsCompleted = dn + 1; if (!c.unlimited && dn + 1 >= lim) c.status = 'completed'; return c; });
         if (!r.committed || !r.snapshot.exists()) return fail(t('slots_full'));
         const nv = r.snapshot.val(); await db.ref('userTasks/' + id).update(Object.assign({ participants: num(nv.participantsCompleted) }, nv.status === 'completed' ? { status: 'completed' } : {}));
         const reward = num(x.raw.reward);
